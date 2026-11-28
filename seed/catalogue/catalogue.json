@@ -1,0 +1,1724 @@
+{
+  "source": "https://artizia.co.in",
+  "fetchedAt": "2026-11-27T06:25:33.591Z",
+  "collections": [
+    {
+      "name": "Signature",
+      "description": "Statement surfaces with distinctive, characterful veining."
+    },
+    {
+      "name": "Luxury",
+      "description": "Marble-inspired drama, engineered to last a lifetime."
+    },
+    {
+      "name": "Premium",
+      "description": "Refined, versatile designs for considered interiors."
+    },
+    {
+      "name": "Classic",
+      "description": "Solid, understated tones for calm contemporary spaces."
+    },
+    {
+      "name": "Essentials",
+      "description": "Clean, dependable everyday surfaces in whites, greys and black."
+    }
+  ],
+  "products": [
+    {
+      "slug": "oceana",
+      "name": "Oceana",
+      "code": "6130",
+      "collection": "Signature",
+      "description": "Fluid veining that ripples like ocean waves across a cool, luminous ground — dynamic yet calming, a surface that never sits still.",
+      "vein": "Fluid Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1547?shared=l4Gb1wtPDLwQM49mybZBtA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/836?share-product=1036838&shared=4y0De7gYJNxJq0tUqufZHQ&room=Oceana+Room",
+      "updatedAt": "2026-09-21 09:40:45",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770907271-df3d821c90.jpg",
+          "file": "oceana-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770907463-bf3339c963.jpg",
+          "file": "oceana-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971479504-619698abf9.jpg",
+          "file": "oceana-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "sahara-beige",
+      "name": "Sahara Beige",
+      "code": "6210",
+      "collection": "Signature",
+      "description": "Warm desert tones drift through a sand-toned base, bringing quiet, sunlit warmth to interiors.",
+      "vein": "Soft Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1554?shared=2hxdPQJf_2QQ_8TUROsb1g",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/837?share-product=1036318&shared=N4l7YDyf82ckPHMd0xtgWg&room=sahara+beige",
+      "updatedAt": "2026-09-21 09:42:51",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770907532-c7db2ff322.jpg",
+          "file": "sahara-beige-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770907653-417bf81dac.jpg",
+          "file": "sahara-beige-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971336749-9177351e2d.jpg",
+          "file": "sahara-beige-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "sherwood",
+      "name": "Sherwood",
+      "code": "6240",
+      "collection": "Signature",
+      "description": "Forest-toned veining winds through a muted green-grey field — grounded, natural and richly organic.",
+      "vein": "Organic Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1720?shared=g44nZ9fJFWT6l4LI2bNmPg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/964?share-product=1036783&shared=fzE-XRGxFlGTaD0tXfh2Eg&room=sherwood",
+      "updatedAt": "2026-09-26 06:56:54",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770907699-5a056fdcaf.jpg",
+          "file": "sherwood-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770907787-9ba343a215.jpg",
+          "file": "sherwood-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789717805821-db97624b5e.jpg",
+          "file": "sherwood-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "vesuvio",
+      "name": "Vesuvio",
+      "code": "6260",
+      "collection": "Signature",
+      "description": "Volcanic drama — smoky veins erupt across a warm ash ground for a surface with real presence.",
+      "vein": "Bold Vein",
+      "grain": "Coarse",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/183?shared=xcQ1PwlTKZ9vz1iNhBPjOw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/952?share-product=1036321&shared=y8LEBtz3odut5UIAQeSdDA&room=vesuvio",
+      "updatedAt": "2026-09-26 06:59:17",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770907821-3c6b56a170.jpg",
+          "file": "vesuvio-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770907956-f99fbd00e2.jpg",
+          "file": "vesuvio-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971264084-26f18dca90.jpg",
+          "file": "vesuvio-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "fontana",
+      "name": "Fontana",
+      "code": "6280",
+      "collection": "Signature",
+      "description": "Gentle, fountain-like movement across a soft neutral base — understated elegance for any room.",
+      "vein": "Flowing Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1441?shared=10iR4WWyeLayAo8m1-iGyw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/964?share-product=1036316&shared=xPSkSxuATksHajFy2ozj8A&room=fontana",
+      "updatedAt": "2026-09-26 07:00:39",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770908013-f385140763.jpg",
+          "file": "fontana-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770908135-da6b40eda1.jpg",
+          "file": "fontana-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971385555-551e84ef15.jpg",
+          "file": "fontana-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "calacatta-gold",
+      "name": "Calacatta Gold",
+      "code": "4420",
+      "collection": "Luxury",
+      "description": "A stunning blend of white and gold veining, reminiscent of classic marble — the drama of natural stone, engineered to shrug off heat, stains and time.",
+      "vein": "Long Vein, Natural",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1554?shared=GYmYAQTUvAjkbirc4eI2LQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/833?shared=xuI3hc5ADI5qmQra-q7l0Q&room=Calacatta+Gold+",
+      "updatedAt": "2026-09-21 09:32:54",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770908178-56c1862ea6.jpg",
+          "file": "calacatta-gold-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770908257-d1fc72cfa1.jpg",
+          "file": "calacatta-gold-closeup.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "calacatta-valleta",
+      "name": "Calacatta Valleta",
+      "code": "4440",
+      "collection": "Luxury",
+      "description": "Softer, silvery veining over a bright white ground — refined Calacatta character with a lighter, airier touch.",
+      "vein": "Long Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1718?shared=Ugk4XehtOx7DpuJZvF8Wvg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/837?share-product=1036315&shared=Med1oJP_zGGYffFNSk_RMw&room=calacatta+valleta",
+      "updatedAt": "2026-09-26 07:02:47",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770908283-f3bce9d96c.jpg",
+          "file": "calacatta-valleta-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770908354-1085f14e5c.jpg",
+          "file": "calacatta-valleta-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971403841-aa5afe297b.jpg",
+          "file": "calacatta-valleta-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "mystique",
+      "name": "Mystique",
+      "code": "4460",
+      "collection": "Luxury",
+      "description": "Deep, shadowy veins laced with warm bronze — mysterious, moody and unmistakably luxurious.",
+      "vein": "Dramatic Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1742?shared=Zli-7nMeroLLb6VFUvRRdQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-details-room/964?share-product=1036798&shared=6VN4yPpG3MzrhD2j5zfGPA&room=Mystique",
+      "updatedAt": "2026-09-26 06:52:55",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783772968401-e8227e54c9.jpg",
+          "file": "mystique-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783772968580-e4d6a71136.jpg",
+          "file": "mystique-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789965873208-0dbe2b75c7.jpg",
+          "file": "mystique-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "berrica",
+      "name": "Berrica",
+      "code": "4480",
+      "collection": "Luxury",
+      "description": "Amber-gold veining flows through a warm cream field for a surface that feels both opulent and inviting.",
+      "vein": "Rich Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1716?shared=ehUvH2Ugca2mNcRIbpxIuw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/741?share-product=1036586&shared=u3fLTon92VUJRJ4ePZpXZA&room=Bericca",
+      "updatedAt": "2026-09-26 06:54:49",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770908513-cb90d80489.jpg",
+          "file": "berrica-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770908612-6dd0ddc77f.jpg",
+          "file": "berrica-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971231657-239d3d01f0.jpg",
+          "file": "berrica-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "grigio-cloud",
+      "name": "Grigio Cloud",
+      "code": "5110",
+      "collection": "Premium",
+      "description": "Soft grey clouds drift across a balanced neutral ground — versatile, contemporary and endlessly liveable.",
+      "vein": "Cloud Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1742?shared=qjNnF_lhKa7S1xnROxTopQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/997?share-product=1036587&shared=Si_HsURpnlrIl4MrONCIKg&room=Grigio+Cloud",
+      "updatedAt": "2026-09-26 09:19:56",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770908652-c7cc3e8427.jpg",
+          "file": "grigio-cloud-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770908845-2309a53707.jpg",
+          "file": "grigio-cloud-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971203762-cd51681514.jpg",
+          "file": "grigio-cloud-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "makrana-mist",
+      "name": "Makrana Mist",
+      "code": "5130",
+      "collection": "Premium",
+      "description": "An homage to India's famed Makrana marble — pale, misty veining across a luminous white base.",
+      "vein": "Misty Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1718?shared=6U918uNnKFPmRWffq4pUBg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/994?share-product=1036588&shared=1SyZuy3emR7JjrYE612iDw&room=Makrana+Mist",
+      "updatedAt": "2026-09-26 09:21:29",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1787829887603-2bc2d8fa56.jpg",
+          "file": "makrana-mist-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909029-644bdf45a2.jpg",
+          "file": "makrana-mist-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971180253-d9de03515b.jpg",
+          "file": "makrana-mist-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "volcanic-ash",
+      "name": "Volcanic Ash",
+      "code": "5150",
+      "collection": "Premium",
+      "description": "Deep charcoal shot through with silver smoke — a dark, architectural surface with quiet intensity.",
+      "vein": "Smoke Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1440?shared=D-PqV3Te4TJjXyDYK36RWw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/996?share-product=1036589&shared=I8s2AahioQw96zhDJbwxHg&room=volcanic+Ash",
+      "updatedAt": "2026-09-26 09:22:59",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1787829943032-527c2f8e4a.jpg",
+          "file": "volcanic-ash-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909122-33d64b49e9.jpg",
+          "file": "volcanic-ash-closeup.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "marminova",
+      "name": "Marminova",
+      "code": "5170",
+      "collection": "Premium",
+      "description": "A modern marble reinterpretation — natural veining with the consistency and strength of engineered quartz.",
+      "vein": "Marble Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1545?shared=bYreBM2iUJc44DdReNxbYA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/995?share-product=1036590&shared=6gp9_I655wysgjJqxUManw&room=Marminova",
+      "updatedAt": "2026-09-26 09:24:45",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770909138-6022ae4576.jpg",
+          "file": "marminova-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909260-3232a1c71e.jpg",
+          "file": "marminova-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789969566897-1a9a6c76ea.jpg",
+          "file": "marminova-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "spring-valley",
+      "name": "Spring Valley",
+      "code": "5190",
+      "collection": "Premium",
+      "description": "Fresh green undertones bring a breath of the outdoors to a bright, open surface.",
+      "vein": "Meadow Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1719?shared=m7Cca5hAtFO8E1rukRxnnQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/994?share-product=1036833&shared=iz3vNuMvj3H2d3otkCU1bw&room=Spring+Valley",
+      "updatedAt": "2026-09-26 09:25:51",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770909308-fa7ea20060.jpg",
+          "file": "spring-valley-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909459-eec855f096.jpg",
+          "file": "spring-valley-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789965907429-22760ab452.jpg",
+          "file": "spring-valley-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "golden-dream",
+      "name": "Golden Dream",
+      "code": "5210",
+      "collection": "Premium",
+      "description": "Warm gold veins shimmer across a soft cream base for a surface that glows in natural light.",
+      "vein": "Gilded Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1544?shared=J9fen8TVYyA8s8TmtBMMfw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/836?share-product=1036591&shared=InxMa30agapAIy9h96l6TQ&room=Golden+Dream",
+      "updatedAt": "2026-09-26 09:27:29",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770909505-5b34707961.jpg",
+          "file": "golden-dream-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909600-3fbd4afdb6.jpg",
+          "file": "golden-dream-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789969538608-33b3d49a7c.jpg",
+          "file": "golden-dream-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "pearl-white",
+      "name": "Pearl White",
+      "code": "3110",
+      "collection": "Essentials",
+      "description": "A clean, pearlescent white with the faintest movement — a timeless, do-anything surface.",
+      "vein": "Subtle Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1725?shared=_5lqIzUHuZZ49GgKXdjXuQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/995?share-product=1036838&shared=UAXjfvXft8WFl9vm-M8MHA&room=Pearl+white",
+      "updatedAt": "2026-09-30 06:20:45",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770909637-236e1f78be.jpg",
+          "file": "pearl-white-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770909699-ba6a07b712.jpg",
+          "file": "pearl-white-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789966271840-576e299930.jpg",
+          "file": "pearl-white-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "midnight-black",
+      "name": "Midnight Black",
+      "code": "3120",
+      "collection": "Essentials",
+      "description": "Deep, near-solid black with a whisper of silver — bold, modern and endlessly versatile.",
+      "vein": "Fine Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1742?shared=xPpijlx5Cd443T9Q6xAclQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/964?share-product=1036592&shared=WB37qc7DSyweidAu0qAQfg&room=Midnight+Black4",
+      "updatedAt": "2026-09-30 06:23:25",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1787829989960-4272c67af6.jpg",
+          "file": "midnight-black-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783772968739-221c714d4b.jpg",
+          "file": "midnight-black-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789969515325-82ef8affa5.jpg",
+          "file": "midnight-black-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "aspen-ice",
+      "name": "Aspen Ice",
+      "code": "3130",
+      "collection": "Essentials",
+      "description": "Cool, crystalline white with icy blue undertones — crisp and refreshing.",
+      "vein": "Frost Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/429?shared=mSmO0YMRq_xzSHlq4WSzxg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/982?share-product=1036593&shared=q4S6YnhvfnS-XzToX6yJ0Q&room=Aspen+Ice",
+      "updatedAt": "2026-09-30 06:24:42",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1787830054924-899e016879.jpg",
+          "file": "aspen-ice-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770910250-743ad482d5.jpg",
+          "file": "aspen-ice-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789969457799-323f70fd4c.jpg",
+          "file": "aspen-ice-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "heirloom-grey",
+      "name": "Heirloom Grey",
+      "code": "3140",
+      "collection": "Essentials",
+      "description": "A warm, dependable mid-grey that ages gracefully in any interior.",
+      "vein": "Soft Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": null,
+      "view360Url": null,
+      "updatedAt": "2026-07-11 11:55:10",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770910331-57c64c6296.jpg",
+          "file": "heirloom-grey-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770910391-bf43925070.jpg",
+          "file": "heirloom-grey-closeup.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "concrete-grey",
+      "name": "Concrete Grey",
+      "code": "3160",
+      "collection": "Essentials",
+      "description": "Urban, mineral grey with a soft cement texture — perfect for minimalist, architectural spaces.",
+      "vein": "Cement Texture",
+      "grain": "Fine",
+      "finishes": [
+        "Honed",
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1742?share-product=1036594&shared=wCeSU3-mpOICxwyYUztszA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/741?share-product=1036594&shared=1tq-aZYHlNY01fHvyAEItw&room=Concrete",
+      "updatedAt": "2026-09-30 06:40:10",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770910618-7eceae376c.jpg",
+          "file": "concrete-grey-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770910689-2380be0b1e.jpg",
+          "file": "concrete-grey-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789969099543-270fdb4d15.jpg",
+          "file": "concrete-grey-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "cemento",
+      "name": "Cemento",
+      "code": "3170",
+      "collection": "Essentials",
+      "description": "A deeper cement tone with subtle mottling — quietly industrial, warmly neutral.",
+      "vein": "Cement Texture",
+      "grain": "Fine",
+      "finishes": [
+        "Honed"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1742?shared=gxQAUtDJgxO_ZzIJLV8Etg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/997?share-product=1036595&shared=QpWw1wEZGeXrsmMooBBgSw&room=Cemento",
+      "updatedAt": "2026-09-30 06:41:39",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783772968769-1246c58b7e.jpg",
+          "file": "cemento-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783772968808-204d96709c.jpg",
+          "file": "cemento-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789968943839-2c3f5c0816.jpg",
+          "file": "cemento-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "malibu-white",
+      "name": "Malibu White",
+      "code": "3180",
+      "collection": "Essentials",
+      "description": "Bright white with a gentle sandy fleck — coastal, relaxed and light-filled.",
+      "vein": "Fleck Vein",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1716?shared=gGRZbLjPI4LID52C_UNuxg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/994?share-product=1036596&shared=v7915lS5wUlHFIqkx-sFPA&room=Malibu",
+      "updatedAt": "2026-09-30 06:42:27",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770910818-e0e21a8d8e.jpg",
+          "file": "malibu-white-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770910883-3d3bc3eb05.jpg",
+          "file": "malibu-white-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789968885012-b713852b06.jpg",
+          "file": "malibu-white-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "simply-white",
+      "name": "Simply White",
+      "code": "3190",
+      "collection": "Essentials",
+      "description": "The purest, most versatile white in the range — a blank canvas for any design.",
+      "vein": "Micro Fleck",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1544?shared=uPBiSQkCHSEM61YoFCgIUQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/997?share-product=1036597&shared=IptzakfDC36Gd0dkTm7wrw&room=simply+white",
+      "updatedAt": "2026-09-30 06:44:35",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770910908-6b5f8bebae.jpg",
+          "file": "simply-white-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770911013-609cf732c5.jpg",
+          "file": "simply-white-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789968837382-5daa180ec7.jpg",
+          "file": "simply-white-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "jaipur-fog",
+      "name": "Jaipur Fog",
+      "code": "3200",
+      "collection": "Essentials",
+      "description": "A soft, warm-grey fog named for our home city — gentle and grounding.",
+      "vein": "Hazy Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1716?shared=_0WY3qceYHqt9mcp7EnNYw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/952?share-product=1036598&shared=iHrLqLpiWPGU0-l6ytfBAg&room=Jaipur+Fog",
+      "updatedAt": "2026-09-30 06:46:19",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770911051-df42c29a49.jpg",
+          "file": "jaipur-fog-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770911126-e143746339.jpg",
+          "file": "jaipur-fog-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789968726645-c0a3bfa913.jpg",
+          "file": "jaipur-fog-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "super-white",
+      "name": "Super White",
+      "code": "3210",
+      "collection": "Essentials",
+      "description": "A crisp, brilliant white with barely-there movement — clean, bright and enduring.",
+      "vein": "Faint Vein",
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/Visualizer/1718?share-product=1036599&shared=e_eal6RC-8ZdyXNQlJAEWw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/982?share-product=1036599&shared=Wqam7AFxMPOaTKmnqzTU2A&room=Super+White",
+      "updatedAt": "2026-09-30 06:50:16",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783770911152-fede96461a.jpg",
+          "file": "super-white-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783770911218-2882bd5266.jpg",
+          "file": "super-white-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789717606137-78067f073f.jpg",
+          "file": "super-white-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "venetian-pearl",
+      "name": "Venetian Pearl",
+      "code": "3169",
+      "collection": "Premium",
+      "description": "A pale pearl ground scattered with fine mineral flecks — soft light, gentle depth.",
+      "vein": "Fine Grain",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1720?shared=Hso6lAbv4cYCksepnrmqyg",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/952?share-product=1036600&shared=tA8QzBYrN1kw2Rg4QT-txA&room=Venetian+Pearl",
+      "updatedAt": "2026-09-30 06:52:11",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783941397840-7a8bbe4e06.jpg",
+          "file": "venetian-pearl-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783937074680-6b70c66b83.jpg",
+          "file": "venetian-pearl-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789717704260-696b396f86.jpg",
+          "file": "venetian-pearl-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "oyster-pearl",
+      "name": "Oyster Pearl",
+      "code": "3162",
+      "collection": "Premium",
+      "description": "Oyster-shell white with a delicate speckle — warm under lamplight, cool by day.",
+      "vein": "Fine Grain",
+      "grain": "Medium",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1591?shared=yME4sJsogwL76iDIiicFEA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/833?share-product=1036601&shared=3u8Ib0svR8Y0wo4EBzCJTA&room=Oyster+Plearl",
+      "updatedAt": "2026-09-30 06:53:12",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1783941415988-ee6cb53cf2.jpg",
+          "file": "oyster-pearl-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1783937075491-5e2d5759c3.jpg",
+          "file": "oyster-pearl-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789717675107-6995d13ca7.jpg",
+          "file": "oyster-pearl-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "snow-crest",
+      "name": "Snow Crest",
+      "code": "3172",
+      "collection": "Premium",
+      "description": null,
+      "vein": "Fine Grain",
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1591?shared=RNBYfKzpg-85oeytGuVGIQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/994?share-product=1036319&shared=fjD4HHj23bks9DxSLLRqhw&room=snow+crest",
+      "updatedAt": "2026-09-30 06:54:48",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789544011016-2660b432b8.jpg",
+          "file": "snow-crest-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789544018307-f47eca3fa5.jpg",
+          "file": "snow-crest-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789971311364-b73d972e54.jpg",
+          "file": "snow-crest-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "royal-grigio",
+      "name": "Royal Grigio",
+      "code": "4650",
+      "collection": "Premium",
+      "description": null,
+      "vein": "Gilded Vein",
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1719?shared=D0zXMD-jhy0OLeIiEvvbTQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/741?share-product=1036837&shared=GhHhE5_x_AuYJvE8qtM1zA&room=Royal+grigio",
+      "updatedAt": "2026-09-30 06:55:51",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789552580038-069a525a70.jpg",
+          "file": "royal-grigio-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789552591463-ca2835d47c.jpg",
+          "file": "royal-grigio-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789965983821-da7c7acc19.jpg",
+          "file": "royal-grigio-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "fossil",
+      "name": "Fossil",
+      "code": "1780",
+      "collection": "Classic",
+      "description": null,
+      "vein": "Fine Grain",
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1441?shared=B0KZvcLEk7bqvgwS9KPjjA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/997?share-product=1036795&shared=qG8ory42xbbeSqtBXOcpAg&room=fossil",
+      "updatedAt": "2026-09-30 07:26:24",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789555167050-c8f148dee6.jpg",
+          "file": "fossil-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789555234961-55a0e5e4a4.jpg",
+          "file": "fossil-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789965805362-f9449d1612.jpg",
+          "file": "fossil-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "albester-concrete",
+      "name": "Albester Concrete",
+      "code": "1070",
+      "collection": "Premium",
+      "description": null,
+      "vein": "Clouded",
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1741?shared=WXNgqudAfmT1M44cbPl-Sg",
+      "view360Url": null,
+      "updatedAt": "2026-09-21 04:45:43",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789557794505-b2fda5c8b1.jpg",
+          "file": "albester-concrete-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789557834281-85c59bde70.jpg",
+          "file": "albester-concrete-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789965940693-ea356c85db.jpg",
+          "file": "albester-concrete-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "pure-white",
+      "name": "Pure White",
+      "code": "1010",
+      "collection": "Essentials",
+      "description": null,
+      "vein": "No Vein",
+      "grain": "No Graing",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/Visualizer/1547?share-product=1039058&shared=SbpCnGWaV6B5gKl3yYel8Q",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/741?share-product=1039058&shared=mjDMuby8x0_SX1yG-ZnPOw&room=pure+white",
+      "updatedAt": "2026-09-30 07:27:34",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789991255559-0aeb3f1d64.jpg",
+          "file": "pure-white-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789991273409-ddfe830736.jpg",
+          "file": "pure-white-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789991442275-c7b00266a8.jpg",
+          "file": "pure-white-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "classic-carrara",
+      "name": "Classic Carrara",
+      "code": "4040",
+      "collection": "Signature",
+      "description": null,
+      "vein": null,
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1440?share-product=1039211&shared=LdrscRNdAScXd170fVls_A",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/952?share-product=1039119&shared=tnHfMMH3XFuwj9HSi-HtbA&room=classic+carrara",
+      "updatedAt": "2026-09-26 06:37:40",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789991742451-691813a919.jpg",
+          "file": "classic-carrara-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789991882343-03d70a5ac1.jpg",
+          "file": "classic-carrara-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1790052208776-3ccf914b7e.jpg",
+          "file": "classic-carrara-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "milano-grey",
+      "name": "Milano Grey",
+      "code": null,
+      "collection": "Premium",
+      "description": null,
+      "vein": null,
+      "grain": "Fine",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/Visualizer/1545?share-product=1039085&shared=fQK9OuCqsSjFkko9in6qvw",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/952?share-product=1039085&shared=JhVFiMRPtl0lJi-fSLdcvQ&room=Milano+Grey",
+      "updatedAt": "2026-09-30 10:27:37",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789992170357-7aa0f51046.jpg",
+          "file": "milano-grey-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789992193295-318e8fd3ae.jpg",
+          "file": "milano-grey-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789992538831-866480b6f9.jpg",
+          "file": "milano-grey-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "beige-romano",
+      "name": "Beige Romano",
+      "code": null,
+      "collection": "Essentials",
+      "description": null,
+      "vein": "Misty Vein",
+      "grain": "Coarse",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-details-room/1725?share-product=1039085&shared=B5IAt6yWz_MbCa3jw5xuOg&room=beige+romano",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/992?share-product=1039119&shared=sMRvH3HtFYDulWG77ofA_A&room=Beige+Romano",
+      "updatedAt": "2026-09-30 07:28:23",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789992891185-8f786d43b8.jpg",
+          "file": "beige-romano-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789992915088-89bc80e6ee.jpg",
+          "file": "beige-romano-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789993685338-80080e856f.jpg",
+          "file": "beige-romano-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "jet-black",
+      "name": "Jet Black",
+      "code": null,
+      "collection": "Classic",
+      "description": null,
+      "vein": "Clouded",
+      "grain": "No Graing",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1741?share-product=1039154&shared=ULFWWFj3WKZc3PPxx9e8zQ",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/836?share-product=1039154&shared=9v9TPyoMU_XC_v3JQN9vwA&room=jet+black",
+      "updatedAt": "2026-09-30 07:39:31",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1789993803646-b20b5ddfdc.jpg",
+          "file": "jet-black-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1789993826360-876b2b6e7d.jpg",
+          "file": "jet-black-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1789993845190-6fa0452a1a.jpg",
+          "file": "jet-black-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "light-slit",
+      "name": "light slit",
+      "code": "3140",
+      "collection": "Classic",
+      "description": null,
+      "vein": "Clouded",
+      "grain": "Coarse",
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/Visualizer/1742?share-product=1039212&shared=Kyz_n_mbTOrOKvWB1vOHZA",
+      "view360Url": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/preview-save-room/964?share-product=1039212&shared=5AvZPhEMcBrtB_THztHvuQ&room=light+slit",
+      "updatedAt": "2026-09-30 07:40:28",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1790051991175-4adc425764.jpg",
+          "file": "light-slit-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1790052024917-9ac1415ad5.jpg",
+          "file": "light-slit-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1790052156509-1de7293caf.jpg",
+          "file": "light-slit-application.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "carrara-luxe",
+      "name": "Carrara Luxe",
+      "code": "3182",
+      "collection": "Premium",
+      "description": null,
+      "vein": null,
+      "grain": null,
+      "finishes": [
+        "Polished"
+      ],
+      "thicknesses": [
+        "20 mm",
+        "30 mm"
+      ],
+      "slabSize": "3300 × 1650 mm",
+      "applications": [
+        "Kitchen Countertop",
+        "Bathroom Vanity",
+        "Shower Surround",
+        "Interior Cladding",
+        "Fireplace Mantel",
+        "Furniture Tops"
+      ],
+      "visualizerUrl": "https://tilesview.ai/app/p02dmACvF2sUBGpg9z4t9Q/visualizer/1716?share-product=1051161&shared=NQBlpuo9ceHzQyLs4U2ddQ",
+      "view360Url": null,
+      "updatedAt": "2026-10-22 12:03:08",
+      "images": [
+        {
+          "role": "slab",
+          "url": "https://artizia.co.in/uploads/1792669821446-6a7de36393.jpg",
+          "file": "carrara-luxe-slab.jpg"
+        },
+        {
+          "role": "closeup",
+          "url": "https://artizia.co.in/uploads/1792670584970-01a505a3ab.jpg",
+          "file": "carrara-luxe-closeup.jpg"
+        },
+        {
+          "role": "application",
+          "url": "https://artizia.co.in/uploads/1792670357480-9859b2cbd9.jpg",
+          "file": "carrara-luxe-application.jpg"
+        }
+      ]
+    }
+  ]
+}

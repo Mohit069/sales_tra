@@ -1,0 +1,9 @@
+# keep LF line endings on every computer (the PHP/Linux host and Windows agree)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.ico binary
+*.pdf binary

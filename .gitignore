@@ -1,0 +1,23 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# live data: database, uploaded photos, backups (never in git)
+data/
+php/artizia-private/data/
+php/artizia-private/config.php
+*.db
+*.db-shm
+*.db-wal
+*.zip
+
+# secrets
+.env
+.env.*
+!.env.example
+first-admin-password.txt
+
+# editor / OS
+*.log
+.DS_Store
+Thumbs.db

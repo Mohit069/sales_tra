@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/* Same font files as the PDF renderer → preview and PDF match */
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost-300.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-500i.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: swap; }
+
+@theme {
+  --font-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+
+  --color-ivory: #f8f6f1;
+  --color-paper: #ffffff;
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f4f0e8;
+  --color-sand-200: #ebe5da;
+  --color-sand-300: #ddd5c6;
+  --color-line: #e8e3da;
+  --color-line-strong: #d9d2c5;
+  --color-ink: #1e1c1a;
+  --color-ink-2: #3a3632;
+  --color-muted: #75706a;
+  --color-faint: #a29c93;
+  --color-gold: #a8894f;
+  --color-gold-dark: #8a6c3a;
+  --color-gold-light: #e6d9bd;
+  --color-gold-50: #f8f3e8;
+
+  /* one corner radius everywhere: every rounded-* size is 5px */
+  --radius-xs: 5px;
+  --radius-sm: 5px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 5px;
+  --radius-2xl: 5px;
+  --radius-3xl: 5px;
+  --radius-4xl: 5px;
+  --shadow-soft: 0 1px 2px rgb(30 28 26 / 0.04), 0 2px 8px rgb(30 28 26 / 0.04);
+  --shadow-lift: 0 2px 6px rgb(30 28 26 / 0.06), 0 12px 32px rgb(30 28 26 / 0.08);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-gold-light); color: var(--color-ink); }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-gold-dark);
+  }
+  .display { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.01em; line-height: 1.05; font-variant-numeric: lining-nums; }
+  .field {
+    width: 100%;
+    height: 38px;
+    border-radius: 5px;
+    border: 1px solid var(--color-line-strong);
+    background: #fff;
+    padding: 0 11px;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field:hover { border-color: #c9c0b0; }
+  .field:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgb(168 137 79 / 0.15); }
+  .field[disabled] { background: var(--color-sand-50); color: var(--color-muted); }
+  textarea.field { height: auto; padding: 9px 11px; line-height: 1.5; resize: vertical; }
+  select.field { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2375706a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+  .field-sm { height: 32px; font-size: 13px; padding: 0 9px; border-radius: 5px; }
+  select.field-sm { padding-right: 26px; background-position: right 7px center; }
+  .num { font-variant-numeric: tabular-nums; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-sand-300) transparent; }
+  .card { background: #fff; border: 1px solid var(--color-line); border-radius: 5px; }
+}
+
+/* checkerboard behind transparent previews */
+.img-skeleton { background: linear-gradient(110deg, #f1ede6 8%, #f8f6f1 18%, #f1ede6 33%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position-x: -200%; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade { animation: fade-in .18s ease-out; }
+.animate-rise { animation: rise-in .22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+}

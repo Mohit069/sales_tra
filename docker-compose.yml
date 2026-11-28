@@ -1,0 +1,16 @@
+# docker compose up -d --build
+services:
+  artizia:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+    volumes:
+      - artizia-data:/data
+
+volumes:
+  artizia-data:
