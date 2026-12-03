@@ -6,3 +6,7 @@ test-results/
 playwright-report/
 tests/.tmp/
 *.log
+
+# PHP edition: orders, uploads, settings and local config never go into git
+php/private/data/
+php/private/config.php

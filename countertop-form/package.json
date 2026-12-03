@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "sample:spec": "node --disable-warning=ExperimentalWarning --import tsx scripts/generate-sample.ts",
-    "print:form": "node --import tsx scripts/generate-print-form.ts"
+    "print:form": "node --import tsx scripts/generate-print-form.ts",
+    "build:php": "node scripts/build-php.mjs"
   },
   "dependencies": {
     "express": "^5.3.0",
@@ -39,6 +40,7 @@
     "@types/smtp-server": "^3.5.13",
     "@vitejs/plugin-react": "^6.1.2",
     "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
     "lucide-react": "^1.66.0",
     "mailparser": "^3.14.1",
     "react": "^19.3.1",

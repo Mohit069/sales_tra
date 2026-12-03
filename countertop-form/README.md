@@ -159,6 +159,10 @@ The Dockerfile is included but **has not been built or run here**, because Docke
 
 Use the Docker image or `npm ci && npm run build` / `npm start`, attach a persistent volume, and set `DATA_DIR` to its mount path. Serverless hosts such as Vercel or Netlify Functions are **not suitable as-is**, because they have no persistent disk for SQLite and uploads.
 
+### Shared hosting without Node.js (PHP edition)
+
+`npm run build:php` builds a **PHP edition**: one `countertop/` folder that you extract into an existing website, for example on Hostinger shared hosting. It gives you the same form, checks, PDF, email, webhook and admin. Settings are made on an admin page instead of `.env`. Installation, updates and backups are covered in **[php/README.md](php/README.md)**.
+
 ---
 
 ## 6. Adding products, finishes, thicknesses and edge profiles
@@ -273,6 +277,8 @@ npx playwright install chromium    # once; or use PW_CHANNEL=msedge / chrome
 npm run test:e2e            # 7 browser scenarios × desktop and mobile = 14 runs
 ```
 
+The PHP edition has its own parity and HTTP tests in `tests/php/`. They run with `npm test` when PHP is installed. `E2E_TARGET=php npm run test:e2e` runs the browser tests against it. See [php/README.md](php/README.md#tests).
+
 **API tests** start a real server with a temporary database, a local SMTP server and a local webhook receiver. They cover:
 
 - a valid submission with files: every piece, cutout and file stored as a separate row, and the PDF generated
@@ -350,5 +356,7 @@ server/
 integrations/google-sheets/Code.gs
 docs/                   sample PDF, email, JSON; edge-profile trace check
 print/                  printable A4 order form (PDF + HTML) — npm run print:form
-tests/                  unit, api (Vitest) and e2e (Playwright)
+tests/                  unit, api, php (Vitest) and e2e (Playwright)
+php/                    PHP edition for shared hosting: public/ (entry points, .htaccess), private/ (code), dev-router.php
+scripts/build-php.mjs   builds dist/php/countertop/ and its install/update zips
 ```

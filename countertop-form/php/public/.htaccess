@@ -1,0 +1,45 @@
+# Artizia Countertop Studio — PHP edition.
+# This folder holds the web form (index.html + assets), the two PHP entry points (api/, admin/)
+# and private/ (code, settings, orders and uploads), which is never served.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never serve the private folder.
+  RewriteRule ^private(/|$) - [F,L]
+
+  # The API and the admin dashboard go to their entry points.
+  RewriteRule ^(api|admin)/index\.php$ - [L]
+  RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+  RewriteRule ^admin(/.*)?$ admin/index.php [L,QSA]
+
+  # Real files (the built form, fonts, logo) are served as they are;
+  # any other address shows the web form, which handles its own pages.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Belt and braces: files that must never be downloaded, wherever they are.
+<FilesMatch "\.(db|sqlite|sqlite3|db-wal|db-shm|log|bak|sql|json|ttf|md|DB|SQLITE|LOG|JSON)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(config\.php|config\.sample\.php|bootstrap\.php|\.env.*)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

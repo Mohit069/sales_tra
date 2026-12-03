@@ -3,6 +3,10 @@ import type { FormData } from '../../shared/types';
 import { TINY_PDF, validForm } from '../fixtures/forms';
 
 const SHOTS = process.env.SHOTS ? `tests/.tmp/shots` : '';
+/** E2E_TARGET=php runs the same tests against the PHP edition, served from /countertop/ (see playwright.config.ts). */
+const PHP = process.env.E2E_TARGET === 'php';
+const SAMPLE_URL = PHP ? 'http://127.0.0.1:3212/countertop/' : 'http://127.0.0.1:3202';
+const ADMIN = { user: 'artizia-admin', password: 'e2e-test-password-1' };
 const DRAFT_KEY = 'artizia-countertop-draft-v1';
 const STEP = { contact: 0, project: 1, surface: 2, dimensions: 3, cutouts: 4, thickness: 5, edge: 6, fabrication: 7, review: 8 };
 
@@ -17,22 +21,44 @@ async function shot(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${name}.png`, fullPage: true });
 }
 
-/** Puts a saved draft in localStorage and reloads, so a test can start at any step. */
+/**
+ * Puts a saved draft in localStorage before the app starts, so a test can begin at any step.
+ * (Writing it after the page has loaded races the app's own debounced save of an empty draft.)
+ * The draft is written on the next page load only; later reloads keep whatever the app saved.
+ */
 async function seed(page: Page, form: FormData, step: number) {
-  await page.goto('/');
-  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [DRAFT_KEY, JSON.stringify({
+  const once = `seeded-${Math.random()}`;
+  await page.addInitScript(([key, value, flag]) => {
+    if (sessionStorage.getItem(flag)) return;
+    sessionStorage.setItem(flag, '1');
+    localStorage.setItem(key, value);
+  }, [DRAFT_KEY, JSON.stringify({
     version: 1, form, stepIndex: step, maxVisited: 8, startedAt: Date.now() - 120000, savedAt: Date.now(),
-  })] as const);
-  await page.reload();
+  }), once] as const);
+  await page.goto('./');
+}
+
+/** The admin dashboard: HTTP Basic Auth on the Node server; the sign-in page (or first-run setup) on the PHP edition. */
+async function openAdmin(baseURL: string) {
+  if (!PHP) return pwRequest.newContext({ baseURL, httpCredentials: { username: ADMIN.user, password: ADMIN.password } });
+  const ctx = await pwRequest.newContext({ baseURL, extraHTTPHeaders: { Origin: new URL(baseURL).origin } });
+  const page = await ctx.get('admin/login');
+  const csrf = /name="csrf" value="([^"]+)"/.exec(await page.text())![1];
+  const setup = page.url().endsWith('/admin/setup');
+  const res = await ctx.post(setup ? 'admin/setup' : 'admin/login', {
+    form: setup ? { csrf, user: ADMIN.user, password: ADMIN.password, confirm: ADMIN.password } : { csrf, user: ADMIN.user, password: ADMIN.password },
+  });
+  expect(res.ok()).toBe(true);
+  return ctx;
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => localStorage.clear());
 });
 
 test('missing required fields are explained and can be fixed', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { level: 1, name: 'Artizia Countertop Studio' })).toBeVisible();
   await next(page);
   const summary = page.getByRole('alert');
@@ -64,7 +90,7 @@ test('missing required fields are explained and can be fixed', async ({ page }) 
 });
 
 test('complete journey: pieces, cutouts, edge, upload, review, edit and submit', async ({ page, baseURL }) => {
-  await page.goto('/');
+  await page.goto('./');
   // Step 1 — contact (country defaults from the browser locale: en-IN → India)
   await expect(page.locator('.phone__code-display').first()).toContainText('IN +91');
   await page.getByLabel('Full name').fill('Priya Sharma');
@@ -227,10 +253,10 @@ test('complete journey: pieces, cutouts, edge, upload, review, edit and submit',
   expect(await page.evaluate((k) => localStorage.getItem(k), DRAFT_KEY)).toBeNull();
 
   // The team can see it in the admin dashboard
-  const admin = await pwRequest.newContext({ baseURL, httpCredentials: { username: 'artizia-admin', password: 'e2e-test-password-1' } });
-  const list = await admin.get('/admin');
+  const admin = await openAdmin(baseURL!);
+  const list = await admin.get('admin');
   expect(await list.text()).toContain(reference);
-  const detail = await (await admin.get(`/admin/submissions/${reference}`)).text();
+  const detail = await (await admin.get(`admin/submissions/${reference}`)).text();
   expect(detail).toContain('Studio Lumen');
   expect(detail).toContain('Kitchen plan.pdf');
   await admin.dispose();
@@ -261,7 +287,7 @@ test('changing the unit asks before converting existing measurements', async ({ 
 });
 
 test('progress is saved on the device and restored after a reload', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByLabel('Full name').fill('Draft Person');
   await page.getByLabel('City').fill('Pune');
   await expect(page.getByText('Progress saved on this device')).toBeVisible();
@@ -305,7 +331,7 @@ test('server and network errors are reported and the client can retry', async ({
 });
 
 test.describe('with a product catalogue configured', () => {
-  test.use({ baseURL: 'http://127.0.0.1:3202' });
+  test.use({ baseURL: SAMPLE_URL });
 
   test('products, finishes and thicknesses come from the catalogue', async ({ page }) => {
     const form = validForm();

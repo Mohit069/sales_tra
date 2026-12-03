@@ -107,8 +107,8 @@ function Shell({ children, header }: { children: ReactNode; header?: ReactNode }
       <a href="#main" className="skip-link">Skip to the form</a>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="/">
-            <img className="brand__logo" src="/artizia-logo.png" alt="Artizia — Quartz Masterpieces" width={145} height={36} />
+          <a className="brand" href={import.meta.env.BASE_URL}>
+            <img className="brand__logo" src={`${import.meta.env.BASE_URL}artizia-logo.png`} alt="Artizia — Quartz Masterpieces" width={145} height={36} />
           </a>
           {header}
         </div>

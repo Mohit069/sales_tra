@@ -3,8 +3,11 @@ import type { Issue } from '../shared/validation';
 import { collectFileRefs } from '../shared/files';
 import { fileStore } from './state/fileStore';
 
+/** Where the app is served from: "/" normally, "/countertop/" for the PHP edition inside another site. */
+const BASE = import.meta.env.BASE_URL;
+
 export async function fetchConfig(): Promise<PublicConfig> {
-  const res = await fetch('/api/config', { headers: { Accept: 'application/json' } });
+  const res = await fetch(`${BASE}api/config`, { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`Could not load the form configuration (HTTP ${res.status}).`);
   return res.json() as Promise<PublicConfig>;
 }
@@ -39,7 +42,7 @@ export function submitForm(
 
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/submissions');
+    xhr.open('POST', `${BASE}api/submissions`);
     xhr.setRequestHeader('Accept', 'application/json');
     xhr.timeout = 180000;
     xhr.upload.onprogress = (e) => {
