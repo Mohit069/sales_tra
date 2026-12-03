@@ -11,7 +11,7 @@
 //   HOSTINGER_PATH=domains/your-site.hostingersite.com/public_html   (optional; this is the default)
 //   HOSTINGER_URL=https://your-site.hostingersite.com                 (optional; used for the checks)
 // Key: ~/.ssh/artizia_hostinger — its .pub is added in hPanel → SSH Access → SSH keys.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -42,7 +42,7 @@ const ssh = (script) => execFileSync('ssh', [...sshOpts, '-p', port, target, 'ba
 // 1. build
 if (!process.argv.includes('--no-build')) {
   console.log('\n• Building the Hostinger version…');
-  execFileSync('npm', ['run', '-s', 'build:hostinger'], { cwd: root, stdio: 'inherit', shell: true });
+  execSync('npm run -s build:hostinger', { cwd: root, stdio: 'inherit' });
 }
 if (!existsSync(zip)) stop(`Package not found: ${zip} (run npm run build:hostinger).`);
 
