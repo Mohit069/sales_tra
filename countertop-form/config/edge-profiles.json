@@ -1,0 +1,20 @@
+[
+  { "id": "eased", "name": "Eased", "enabled": true, "path": "M0 1H93C94.66 1 96 2.34 96 4V51C96 52.66 94.66 54 93 54H0" },
+  { "id": "rounded-top-bottom", "name": "Rounded Top & Bottom", "enabled": true, "path": "M0 1H88C92.42 1 96 4.58 96 9V46C96 50.42 92.42 54 88 54H0" },
+  { "id": "quarter-round", "name": "1/4\" Round", "enabled": true, "path": "M0 1H87C91.97 1 96 5.03 96 10V54H0" },
+  { "id": "matched-bevel", "name": "Matched Bevel", "enabled": true, "path": "M0 1H78L95 17V37L77 54H0" },
+  { "id": "quarter-bevel", "name": "1/4\" Bevel", "enabled": true, "path": "M0 1H78L95 17V54H0" },
+  { "id": "half-bevel", "name": "1/2\" Bevel", "enabled": true, "path": "M0 1H68L95.5 28V54H0" },
+  { "id": "flat-ogee", "name": "Flat Ogee", "enabled": true, "path": "M0 1H44C47 11 64 23 87 32C91 33.6 96 37.5 96 43C96 49 92 54 86 54H0" },
+  { "id": "ogee", "name": "Ogee", "enabled": true, "path": "M0 1H55C55 10 61 16.5 69 16.5L80 17.5C86 18 95.5 26 95.5 36V54H0" },
+  { "id": "bullnose-ogee", "name": "Bullnose Ogee", "enabled": true, "path": "M0 1H55C56 12 63 21 76 21.5C88 21.5 96 28 96 38C96 47 87 54 79 54H0" },
+  { "id": "cove-ogee", "name": "Cove Ogee", "enabled": true, "path": "M0 1H35.5C36 9 42 16.5 50 16.5H54.5V20C56 29 66 37 76 37C86 37 95.5 43 95.5 52V54H0" },
+  { "id": "cove", "name": "Cove", "enabled": true, "path": "M0 1H72.5C72.5 14 83 22.5 96 22.5V54H0" },
+  { "id": "cove-dupont", "name": "Cove Dupont", "enabled": true, "path": "M0 1H53C53 13 61 20.5 72 20.5H76.5V37C86 37 95.5 42 95.5 50V54H0" },
+  { "id": "half-bullnose", "name": "Half Bullnose", "enabled": true, "path": "M0 1H72C82 1 95 12 95 25V54H0" },
+  { "id": "demi-bullnose", "name": "Demi Bullnose", "enabled": true, "path": "M0 1H52C70 1 94.5 18 94.5 40V54H0" },
+  { "id": "full-bullnose", "name": "Full Bullnose", "enabled": true, "path": "M0 1H70C81 1 95 12 95 27.5C95 43 81 54 70 54H0" },
+  { "id": "hollywood-bevel", "name": "Hollywood Bevel", "enabled": true, "path": "M0 1H24L99.5 31V54H0" },
+  { "id": "waterfall", "name": "Waterfall", "enabled": true, "path": "M0 1H45C49 1 58 6 58 13V18H64C68 18 76.5 22.5 77 29V35.5H83C87 35.5 95.5 40 96 47V54H0" },
+  { "id": "profile-18", "name": "Profile 18 (name to be confirmed)", "enabled": false, "note": "Bottom-right profile on the supplied reference sheet. Its label is hidden by an on-screen overlay in the supplied image, so it is disabled until the Artizia team confirms its name. Shape traced from the visible outline: square step, then a large convex round.", "path": "M0 1H55.5V16H64C74 16 96 34 96.5 52V54H0" }
+]

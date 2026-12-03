@@ -1,0 +1,12 @@
+{
+  "finishes": [
+    { "id": "finish-a", "name": "Sample Finish A" },
+    { "id": "finish-b", "name": "Sample Finish B" }
+  ],
+  "thicknessesMm": [15, 20, 30],
+  "products": [
+    { "id": "sample-001", "name": "Sample Surface One", "code": "SMP-001", "finishes": ["finish-a", "finish-b"], "thicknessesMm": [20, 30] },
+    { "id": "sample-002", "name": "Sample Surface Two", "code": "SMP-002", "finishes": ["finish-a"] },
+    { "id": "sample-003", "name": "Sample Surface Three (inactive)", "code": "SMP-003", "active": false }
+  ]
+}

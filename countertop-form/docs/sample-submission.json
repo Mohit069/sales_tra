@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "reference": "ART-261102-7K3QF",
+  "submittedAt": "2026-11-02T10:15:00.000Z",
+  "client": {
+    "fullName": "Sample Client",
+    "company": "Example Design Studio",
+    "role": "Interior Designer",
+    "mobile": {
+      "display": "+91 98765 43210",
+      "e164": "+919876543210"
+    },
+    "whatsapp": {
+      "display": "+91 98765 43210 (same as mobile)",
+      "e164": "+919876543210"
+    },
+    "email": "client@example.com",
+    "address": "12 Example Road",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "country": {
+      "code": "IN",
+      "name": "India"
+    },
+    "preferredContact": "WhatsApp"
+  },
+  "project": {
+    "projectName": "Sharma Residence — Kitchen",
+    "projectType": "Residential",
+    "applications": [
+      "Kitchen Countertop",
+      "Kitchen Island"
+    ],
+    "stage": "Measurements Completed",
+    "expectedInstallDate": "2026-12-15",
+    "pieceCount": 2,
+    "installationType": "New Installation",
+    "existingMaterial": ""
+  },
+  "product": {
+    "catalogueId": null,
+    "name": "[Artizia product name as entered by the client]",
+    "code": "",
+    "finish": "",
+    "slabSelection": "",
+    "slabReference": "",
+    "quantity": "Not sure — please calculate from dimensions",
+    "preferences": ""
+  },
+  "dimensions": {
+    "unit": "mm",
+    "unitLabel": "Millimetres (mm)",
+    "pieces": [
+      {
+        "index": 1,
+        "id": "pc_main",
+        "name": "Main Kitchen Counter",
+        "shape": "rectangular",
+        "shapeLabel": "Rectangular",
+        "length": {
+          "entered": "3000 mm",
+          "mm": 3000,
+          "display": "3,000 mm"
+        },
+        "width": {
+          "entered": "600 mm",
+          "mm": 600,
+          "display": "600 mm"
+        },
+        "quantity": 1,
+        "areaSqm": 1.8,
+        "notes": "",
+        "files": []
+      },
+      {
+        "index": 2,
+        "id": "pc_island",
+        "name": "Kitchen Island",
+        "shape": "rectangular",
+        "shapeLabel": "Rectangular",
+        "length": {
+          "entered": "1800 mm",
+          "mm": 1800,
+          "display": "1,800 mm"
+        },
+        "width": {
+          "entered": "900 mm",
+          "mm": 900,
+          "display": "900 mm"
+        },
+        "quantity": 1,
+        "areaSqm": 1.62,
+        "notes": "",
+        "files": []
+      }
+    ],
+    "totalAreaSqm": 3.42
+  },
+  "cutouts": {
+    "required": true,
+    "items": [
+      {
+        "index": 1,
+        "id": "ct_sink",
+        "type": "sink",
+        "typeLabel": "Sink",
+        "pieceIndex": 1,
+        "pieceName": "Main Kitchen Counter",
+        "quantity": 1,
+        "shape": "rectangular",
+        "shapeLabel": "Rectangular",
+        "length": {
+          "entered": "800 mm",
+          "mm": 800,
+          "display": "800 mm"
+        },
+        "width": {
+          "entered": "450 mm",
+          "mm": 450,
+          "display": "450 mm"
+        },
+        "diameter": null,
+        "reference": "centre",
+        "referenceLabel": "Centre of cutout",
+        "x": {
+          "entered": "900 mm",
+          "mm": 900,
+          "display": "900 mm"
+        },
+        "y": {
+          "entered": "300 mm",
+          "mm": 300,
+          "display": "300 mm"
+        },
+        "notes": "Undermount",
+        "warnings": [],
+        "files": []
+      },
+      {
+        "index": 2,
+        "id": "ct_hob",
+        "type": "hob",
+        "typeLabel": "Hob / Cooktop",
+        "pieceIndex": 1,
+        "pieceName": "Main Kitchen Counter",
+        "quantity": 1,
+        "shape": "rectangular",
+        "shapeLabel": "Rectangular",
+        "length": {
+          "entered": "560 mm",
+          "mm": 560,
+          "display": "560 mm"
+        },
+        "width": {
+          "entered": "490 mm",
+          "mm": 490,
+          "display": "490 mm"
+        },
+        "diameter": null,
+        "reference": "front-left",
+        "referenceLabel": "Front-left corner of cutout",
+        "x": {
+          "entered": "2100 mm",
+          "mm": 2100,
+          "display": "2,100 mm"
+        },
+        "y": {
+          "entered": "55 mm",
+          "mm": 55,
+          "display": "55 mm"
+        },
+        "notes": "",
+        "warnings": [],
+        "files": []
+      },
+      {
+        "index": 3,
+        "id": "ct_tap",
+        "type": "tap",
+        "typeLabel": "Tap / Faucet hole",
+        "pieceIndex": 1,
+        "pieceName": "Main Kitchen Counter",
+        "quantity": 1,
+        "shape": "circular",
+        "shapeLabel": "Circular",
+        "length": null,
+        "width": null,
+        "diameter": {
+          "entered": "35 mm",
+          "mm": 35,
+          "display": "35 mm"
+        },
+        "reference": "centre",
+        "referenceLabel": "Centre of cutout",
+        "x": {
+          "entered": "900 mm",
+          "mm": 900,
+          "display": "900 mm"
+        },
+        "y": {
+          "entered": "560 mm",
+          "mm": 560,
+          "display": "560 mm"
+        },
+        "notes": "Behind the sink, centred",
+        "warnings": [],
+        "files": []
+      }
+    ]
+  },
+  "thickness": {
+    "choice": "custom",
+    "mm": 20,
+    "display": "Custom requirement — 20 mm",
+    "notes": ""
+  },
+  "edgeProfile": {
+    "id": "ogee",
+    "name": "Ogee",
+    "path": "M0 1H55C55 10 61 16.5 69 16.5L80 17.5C86 18 95.5 26 95.5 36V54H0",
+    "customRequirement": ""
+  },
+  "fabrication": {
+    "edgeFinishNotes": "",
+    "backsplash": "Yes",
+    "backsplashHeight": {
+      "entered": "100 mm",
+      "mm": 100,
+      "display": "100 mm"
+    },
+    "waterfallEdge": "No",
+    "waterfallNotes": "",
+    "finishedEdges": "",
+    "drilling": "",
+    "notches": "",
+    "instructions": "Please polish the island ends. Site access via service lift."
+  },
+  "files": [
+    {
+      "id": "f_plan",
+      "category": "technical-drawing",
+      "categoryLabel": "Technical drawing",
+      "relatedTo": null,
+      "name": "Kitchen layout.pdf",
+      "size": 482113,
+      "mime": "application/pdf"
+    }
+  ]
+}
