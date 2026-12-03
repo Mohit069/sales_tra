@@ -43,8 +43,11 @@ The code lives at **https://github.com/Mohit069/sales_tra** (branch `main`).
 | `npm run pull` | Gets the latest code from GitHub (run `npm install` afterwards if `package.json` changed) |
 | `npm run push` | Saves every change and sends it to GitHub |
 | `npm run push -- "Added QR labels"` | Same, with your own description |
+| `npm run deploy` | Updates the live Hostinger website only (code only; the site's database, photos and settings stay) |
 
-VS Code's **Source Control** panel (Sync button) does the same.
+VS Code's **Source Control** panel (Sync button) does the same, except for the live website.
+
+Once the live website is set up in `.env` (`HOSTINGER_SSH`, `HOSTINGER_SITE`; see the top of `scripts/deploy-hostinger.mjs`), `npm run push` also updates the live website straight after GitHub. Before each update it saves the live database as `artizia-private/data/pre-update.db` on the server.
 
 On a new computer: `git clone https://github.com/Mohit069/sales_tra.git`, then `npm install`, then copy `.env.example` to `.env`.
 

@@ -22,7 +22,8 @@
     "preview:php": "node scripts/preview-php.mjs",
     "test:php": "tsx tests/php-calc-parity.ts",
     "pull": "node scripts/git-sync.mjs pull",
-    "push": "node scripts/git-sync.mjs push"
+    "push": "node scripts/git-sync.mjs push",
+    "deploy": "node scripts/deploy-hostinger.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.3.0",

@@ -3,7 +3,11 @@
 //   npm run push                      → save all changes and send them to GitHub
 //   npm run push -- "what changed"    → same, with your own message
 // Never sends the database, photos, backups, .env or ZIPs (see .gitignore).
+// When the live website is set up in .env (HOSTINGER_SSH, HOSTINGER_SITE), `push` also
+// updates it straight away (scripts/deploy-hostinger.mjs; keeps the website's own data).
 import { execFileSync } from 'node:child_process';
+
+try { process.loadEnvFile('.env'); } catch { /* no .env */ }
 
 const [mode, ...words] = process.argv.slice(2);
 const git = (...args) => execFileSync('git', args, { stdio: 'inherit' });
@@ -31,6 +35,15 @@ try {
     console.log('\n⇡ Sending to GitHub…');
     git('push', '-u', 'origin', branch);
     console.log('\n✔ Pushed to GitHub.');
+    if (process.env.HOSTINGER_SSH && process.env.HOSTINGER_SITE) {
+      console.log('\n⇡ Updating the live website…');
+      try {
+        execFileSync(process.execPath, ['scripts/deploy-hostinger.mjs'], { stdio: 'inherit' });
+      } catch {
+        console.error('\n✘ GitHub has the new code, but the live website was not updated (see above). Fix it, then run: npm run deploy');
+        process.exit(1);
+      }
+    }
   } else {
     console.log('Use: npm run pull   or   npm run push -- "message"');
     process.exit(1);
