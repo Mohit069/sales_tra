@@ -69,7 +69,7 @@ export function DocumentPaper({ m, className }: { m: RenderModel; className?: st
               </div>
             </div>
           </header>
-          <div className="p-goldrule" />
+          <div className="p-accentrule" />
 
           <section className="p-parties">
             <div>

@@ -9,7 +9,7 @@ import { salespersonLink } from '../lib/contact';
 import { toast } from '../lib/toast';
 import { Badge, Button, Chip, EmptyState, Field, Input, Menu, MenuItem, Modal, PageHeader, PageLoader } from '../components/ui';
 import { formatDateTime } from '@shared/format';
-import type { RequestModel } from '@shared/pdf/RequestPdf';
+import type { RequestModel } from '@shared/request';
 
 interface Enquiry {
   id: number; ref: string; name: string; phone: string; email: string | null; company: string | null; city: string | null; state: string | null;
@@ -36,8 +36,8 @@ async function downloadRequestPdf(e: Enquiry) {
   saveBlob(blob, name);
 }
 
-const STATUS: Record<Enquiry['status'], { label: string; tone: 'gold' | 'info' | 'success' | 'muted' }> = {
-  new: { label: 'New', tone: 'gold' },
+const STATUS: Record<Enquiry['status'], { label: string; tone: 'accent' | 'info' | 'success' | 'muted' }> = {
+  new: { label: 'New', tone: 'accent' },
   contacted: { label: 'Contacted', tone: 'info' },
   quoted: { label: 'Proforma sent', tone: 'success' },
   closed: { label: 'Closed', tone: 'muted' },
@@ -86,7 +86,7 @@ export function EnquiriesPage() {
         actions={<>
           <Button onClick={() => navigator.clipboard.writeText(portalUrl).then(() => toast('Client page link copied'))} icon={<Copy className="size-4" />}>Copy client page link</Button>
           <Button onClick={() => setLinkOpen(true)} icon={<Link2 className="size-4" />}>Salesperson link</Button>
-          <a href="/" target="_blank" rel="noopener noreferrer"><Button variant="primary" icon={<ExternalLink className="size-4 text-gold-light" />}>Open client page</Button></a>
+          <a href="/" target="_blank" rel="noopener noreferrer"><Button variant="primary" icon={<ExternalLink className="size-4 text-accent-light" />}>Open client page</Button></a>
         </>} />
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="scroll-thin -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -110,11 +110,11 @@ export function EnquiriesPage() {
             const phone = e.phone.replace(/\D/g, '');
             const wa = phone.length === 10 ? `91${phone}` : phone;
             return (
-              <article key={e.id} className={`card p-4 sm:p-5 ${e.status === 'new' ? 'border-gold-light ring-1 ring-gold-light' : ''}`}>
+              <article key={e.id} className={`card p-4 sm:p-5 ${e.status === 'new' ? 'border-accent-light ring-1 ring-accent-light' : ''}`}>
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="display text-[24px] leading-tight">{e.name}</span>
+                      <span className="display text-[18px] leading-tight">{e.name}</span>
                       <Badge tone={STATUS[e.status].tone} dot>{STATUS[e.status].label}</Badge>
                       {e.clientType ? <Badge>{e.clientType === 'Individual' ? 'Homeowner' : e.clientType}</Badge> : null}
                     </div>
@@ -122,8 +122,8 @@ export function EnquiriesPage() {
                       {[e.company, e.city, e.state].filter(Boolean).join(' · ')}{e.company || e.city || e.state ? ' · ' : ''}{e.ref} · {formatDateTime(e.createdAt)}
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13.5px]">
-                      <a href={`tel:${e.phone}`} className="flex items-center gap-1.5 text-ink-2 hover:text-gold-dark"><Phone className="size-3.5" />{e.phone}</a>
-                      {e.email ? <a href={`mailto:${e.email}`} className="flex items-center gap-1.5 text-ink-2 hover:text-gold-dark"><Mail className="size-3.5" />{e.email}</a> : null}
+                      <a href={`tel:${e.phone}`} className="flex items-center gap-1.5 text-ink-2 hover:text-accent-dark"><Phone className="size-3.5" />{e.phone}</a>
+                      {e.email ? <a href={`mailto:${e.email}`} className="flex items-center gap-1.5 text-ink-2 hover:text-accent-dark"><Mail className="size-3.5" />{e.email}</a> : null}
                     </div>
                     {e.reference || e.salespersonName || e.salespersonPhone ? (
                       <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-2">
@@ -136,7 +136,7 @@ export function EnquiriesPage() {
                         ) : null}
                       </div>
                     ) : null}
-                    {e.message ? <p className="mt-2.5 rounded-md bg-sand-50 px-3 py-2 text-[13.5px] text-ink-2">“{e.message}”</p> : null}
+                    {e.message ? <p className="mt-2.5 rounded-md bg-neutral-50 px-3 py-2 text-[13.5px] text-ink-2">“{e.message}”</p> : null}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {!e.items.length ? <span className="text-[13px] italic text-muted">No surfaces chosen yet. Call to help them pick.</span> : null}
                       {e.items.map((it) => (
@@ -152,7 +152,7 @@ export function EnquiriesPage() {
                     {e.documentId ? (
                       <Link to={`/documents/${e.documentId}`}><Button className="w-full" icon={<ArrowRight className="size-4" />}>Open {e.documentNumber || 'proforma'}</Button></Link>
                     ) : (
-                      <Button variant="primary" loading={busy === e.id} onClick={() => convert(e)} icon={<FilePlus2 className="size-4 text-gold-light" />}>Create Proforma</Button>
+                      <Button variant="primary" loading={busy === e.id} onClick={() => convert(e)} icon={<FilePlus2 className="size-4 text-accent-light" />}>Create Proforma</Button>
                     )}
                     <div className="flex gap-2">
                       <Button size="sm" loading={pdfBusy === e.id} onClick={() => pdf(e)} icon={pdfBusy !== e.id ? <Download className="size-3.5" /> : undefined}>PDF</Button>
@@ -210,9 +210,9 @@ function SalespersonLinkDialog({ open, onClose }: { open: boolean; onClose: () =
           <Input id="sl-phone" value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" maxLength={30} placeholder="+91" />
         </Field>
         {ok ? (
-          <div className="break-all rounded-md bg-sand-50 px-3 py-2.5 text-[12.5px] text-ink-2">{link}</div>
+          <div className="break-all rounded-md bg-neutral-50 px-3 py-2.5 text-[12.5px] text-ink-2">{link}</div>
         ) : (
-          <div className="rounded-md bg-sand-50 px-3 py-2.5 text-[12.5px] text-muted">Enter a name and a 10-digit mobile number to make the link.</div>
+          <div className="rounded-md bg-neutral-50 px-3 py-2.5 text-[12.5px] text-muted">Enter a name and a 10-digit mobile number to make the link.</div>
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button disabled={!ok} onClick={() => navigator.clipboard.writeText(link).then(() => toast('Salesperson link copied'))} icon={<Copy className="size-4" />}>Copy link</Button>

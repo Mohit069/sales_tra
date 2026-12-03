@@ -261,7 +261,7 @@ php/               PHP edition for shared hosting (same API; no Composer package
 shared/            code used by both browser and server: calculations, GST states, formatting, document text
   pdf/             react-pdf A4 template (drawn in the browser; also by the Node server)
 web/src/           React app (Vite + Tailwind): pages, components, document preview
-assets/            fonts (Jost, Cormorant Garamond, OFL licences) and brand logos
+assets/            fonts (Open Sans with the ₹ sign, OFL licences, see assets/fonts/FONTS.md) and brand logos
 seed/catalogue/    bundled Artizia catalogue snapshot (JSON + original photos)
 tests/             unit + end-to-end tests
 ```

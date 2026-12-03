@@ -31,14 +31,14 @@ export const STATUS_LABEL: Record<DisplayStatus, string> = {
 };
 
 /** Tone names map to badge colours in the UI. */
-export const STATUS_TONE: Record<DisplayStatus, 'neutral' | 'info' | 'violet' | 'success' | 'danger' | 'warning' | 'gold' | 'muted'> = {
+export const STATUS_TONE: Record<DisplayStatus, 'neutral' | 'info' | 'violet' | 'success' | 'danger' | 'warning' | 'accent' | 'muted'> = {
   draft: 'neutral',
   sent: 'info',
   viewed: 'violet',
   approved: 'success',
   rejected: 'danger',
   expired: 'warning',
-  converted: 'gold',
+  converted: 'accent',
   issued: 'info',
   partially_paid: 'warning',
   paid: 'success',

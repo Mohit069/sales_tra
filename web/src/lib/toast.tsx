@@ -22,10 +22,10 @@ export function Toaster() {
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4 sm:bottom-6" aria-live="polite">
       {toasts.map((t) => (
         <div key={t.id} className="animate-rise pointer-events-auto flex max-w-md items-start gap-3 rounded-md bg-ink px-4 py-3 text-[13.5px] text-white shadow-lift">
-          {t.tone === 'success' ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold-light" /> : t.tone === 'error' ? <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-300" /> : <Info className="mt-0.5 size-4 shrink-0 text-sand-300" />}
+          {t.tone === 'success' ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-light" /> : t.tone === 'error' ? <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-300" /> : <Info className="mt-0.5 size-4 shrink-0 text-neutral-300" />}
           <span className="leading-snug">{t.message}</span>
           {t.action ? (
-            <button className="ml-1 shrink-0 font-medium text-gold-light underline-offset-2 hover:underline" onClick={() => { t.action!.onClick(); store.set((x) => x.filter((y) => y.id !== t.id)); }}>
+            <button className="ml-1 shrink-0 font-medium text-accent-light underline-offset-2 hover:underline" onClick={() => { t.action!.onClick(); store.set((x) => x.filter((y) => y.id !== t.id)); }}>
               {t.action.label}
             </button>
           ) : null}

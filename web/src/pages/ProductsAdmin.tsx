@@ -30,7 +30,7 @@ export function ProductsAdminPage() {
   if (me && me.role !== 'admin') return <Navigate to="/staff" replace />;
 
   const runSync = async () => {
-    if (!(await confirm({ title: 'Sync from artizia.co.in?', message: 'New products and new photos on the website are added. Products you switched to “manual” are not touched, and prices, HSN, availability and photos you removed are always kept.', confirmLabel: 'Sync now', tone: 'gold' }))) return;
+    if (!(await confirm({ title: 'Sync from artizia.co.in?', message: 'New products and new photos on the website are added. Products you switched to “manual” are not touched, and prices, HSN, availability and photos you removed are always kept.', confirmLabel: 'Sync now', tone: 'accent' }))) return;
     setSyncing(true);
     try {
       const r = await api.post<{ report: SyncReport }>('/api/products/sync');
@@ -53,7 +53,7 @@ export function ProductsAdminPage() {
       <PageHeader eyebrow="Administration" title="Manage Products" subtitle="The catalogue lives in this app’s own database. Import from artizia.co.in, then edit, add or archive products independently."
         actions={<>
           <Button onClick={runSync} loading={syncing} icon={<CloudDownload className="size-4" />}>Sync from website</Button>
-          <Link to="/admin/products/new"><Button variant="primary" icon={<Plus className="size-4 text-gold-light" />}>Add product</Button></Link>
+          <Link to="/admin/products/new"><Button variant="primary" icon={<Plus className="size-4 text-accent-light" />}>Add product</Button></Link>
         </>} />
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1 sm:max-w-md">
@@ -67,7 +67,7 @@ export function ProductsAdminPage() {
         <div className="card overflow-hidden">
           <table className="w-full text-[13.5px]">
             <thead>
-              <tr className="border-b border-line bg-sand-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
+              <tr className="border-b border-line bg-neutral-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
                 <th className="px-4 py-3 font-medium">Product</th>
                 <th className="hidden px-4 py-3 font-medium md:table-cell">Collection</th>
                 <th className="hidden px-4 py-3 font-medium lg:table-cell">Photos</th>
@@ -78,13 +78,13 @@ export function ProductsAdminPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {list.map((p) => (
-                <tr key={p.id} className="cursor-pointer hover:bg-sand-50" onClick={() => nav(`/admin/products/${p.id}`)}>
+                <tr key={p.id} className="cursor-pointer hover:bg-neutral-50" onClick={() => nav(`/admin/products/${p.id}`)}>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-3">
-                      <img src={upl(slabOf(p)?.thumb)} alt="" className="h-10 w-16 shrink-0 rounded-md object-cover bg-sand-100" />
+                      <img src={upl(slabOf(p)?.thumb)} alt="" className="h-10 w-16 shrink-0 rounded-md object-cover bg-neutral-100" />
                       <div>
                         <div className="font-medium">{p.name}</div>
-                        <div className="text-[11.5px] text-muted">{p.code ? `No. ${p.code}` : <span className="text-amber-700">No colour code</span>} · {p.source === 'website' ? (p.syncEnabled ? 'synced with website' : 'website · manual edits') : 'added manually'}</div>
+                        <div className="text-[11.5px] text-muted">{p.code ? `No. ${p.code}` : <span className="text-orange-700">No colour code</span>} · {p.source === 'website' ? (p.syncEnabled ? 'synced with website' : 'website · manual edits') : 'added manually'}</div>
                       </div>
                     </div>
                   </td>
@@ -112,7 +112,7 @@ export function ProductsAdminPage() {
             <p><b>{report.updated.length}</b> updated{report.updated.length ? `: ${report.updated.join(', ')}` : ''}</p>
             <p><b>{report.imagesAdded}</b> new photo{report.imagesAdded === 1 ? '' : 's'}</p>
             <p className="text-muted">{report.unchanged.length} unchanged · {report.skipped.length} kept as manual</p>
-            {report.missingOnWebsite.length ? <p className="rounded-md bg-amber-50 px-3 py-2 text-amber-900">No longer on the website (kept here): {report.missingOnWebsite.join(', ')}</p> : null}
+            {report.missingOnWebsite.length ? <p className="rounded-md bg-orange-50 px-3 py-2 text-orange-700">No longer on the website (kept here): {report.missingOnWebsite.join(', ')}</p> : null}
             {report.errors.length ? <div className="rounded-md bg-red-50 px-3 py-2 text-[13px] text-red-800">{report.errors.map((e) => <div key={e}>{e}</div>)}</div> : null}
           </div>
         ) : null}
@@ -177,7 +177,7 @@ export function ProductEditPage() {
               invalidate('products', 'facets'); refetch(); toast(product.archived ? 'Restored to the catalogue' : 'Archived — hidden from the catalogue, kept on existing documents');
             }}>{product.archived ? 'Restore' : 'Archive'}</Button>
           ) : null}
-          <Button variant="primary" loading={busy} onClick={save} icon={<Save className="size-4 text-gold-light" />}>{id ? 'Save' : 'Create product'}</Button>
+          <Button variant="primary" loading={busy} onClick={save} icon={<Save className="size-4 text-accent-light" />}>{id ? 'Save' : 'Create product'}</Button>
         </>} />
       <div className="grid gap-5 xl:grid-cols-[1fr_420px]">
         <div className="flex flex-col gap-5">
@@ -249,7 +249,7 @@ function ImagesPanel({ product, onChange }: { product: Product; onChange: () => 
   const missingCloseup = !product.images.some((i) => i.role === 'closeup');
   return (
     <Section title="Photos" description="The slab pattern is never altered — photos are only resized for fast loading.">
-      {missingCloseup ? <p className="mb-3 rounded-md bg-amber-50 px-3 py-2 text-[12.5px] text-amber-900">No close-up photo yet — upload one so clients can see the texture and veining.</p> : null}
+      {missingCloseup ? <p className="mb-3 rounded-md bg-orange-50 px-3 py-2 text-[12.5px] text-orange-700">No close-up photo yet — upload one so clients can see the texture and veining.</p> : null}
       <div className="grid grid-cols-2 gap-3">
         {product.images.map((im) => (
           <div key={im.id} className="group relative overflow-hidden rounded-md border border-line">
@@ -271,7 +271,7 @@ function ImagesPanel({ product, onChange }: { product: Product; onChange: () => 
           <Select value={role} onChange={(e) => setRole(e.target.value as ImageRole)}>{ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</Select>
         </Field>
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => { if (e.target.files?.length) upload(e.target.files); e.target.value = ''; }} />
-        <Button variant="primary" loading={busy} onClick={() => input.current?.click()} icon={<ImagePlus className="size-4 text-gold-light" />}>Choose photos</Button>
+        <Button variant="primary" loading={busy} onClick={() => input.current?.click()} icon={<ImagePlus className="size-4 text-accent-light" />}>Choose photos</Button>
       </div>
     </Section>
   );

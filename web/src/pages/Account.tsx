@@ -44,7 +44,7 @@ export function LoginPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-12 text-white">
           <img src="/brand/logo-full.png" alt="Artizia" className="mb-6 w-[220px]" />
-          <p className="display max-w-md text-[34px] leading-tight text-white/95">Show the surface. Quote with confidence.</p>
+          <p className="display max-w-md text-[26px] leading-tight text-white/95">Show the surface. Quote with confidence.</p>
           <p className="mt-3 max-w-md text-[14px] text-white/70">The Artizia sales studio — catalogue, proforma and final invoices in one place.</p>
         </div>
       </div>
@@ -52,7 +52,7 @@ export function LoginPage() {
         <form onSubmit={submit} className="w-full max-w-sm">
           <img src="/brand/logo-full-dark.png" alt="Artizia" className="mb-10 w-[170px] lg:hidden" />
           <div className="eyebrow mb-3">Sales Studio</div>
-          <h1 className="display mb-2 text-[40px]">Welcome back</h1>
+          <h1 className="display mb-2 text-[28px]">Welcome back</h1>
           <p className="mb-8 text-[14px] text-muted">Sign in with your Artizia account.</p>
           <div className="space-y-4">
             <Field label="E-mail" htmlFor="email">
@@ -62,12 +62,12 @@ export function LoginPage() {
               <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </Field>
             {error ? <p className="rounded-md bg-red-50 px-3 py-2 text-[13px] text-red-800">{error}</p> : null}
-            <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy} icon={!busy ? <Lock className="size-4 text-gold-light" /> : undefined}>
+            <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy} icon={!busy ? <Lock className="size-4 text-accent-light" /> : undefined}>
               Sign in
             </Button>
           </div>
           <p className="mt-8 text-[12px] leading-relaxed text-faint">Forgotten your password? Ask your administrator to reset it.</p>
-          <p className="mt-2 text-[12px] text-faint">Looking for our surfaces? <a href="/" className="text-gold-dark hover:text-ink">Visit the client page →</a></p>
+          <p className="mt-2 text-[12px] text-faint">Looking for our surfaces? <a href="/" className="text-accent-dark hover:text-ink">Visit the client page →</a></p>
         </form>
       </div>
     </div>
@@ -115,7 +115,7 @@ export function ForcedPasswordChange({ user }: { user: User }) {
     <div className="flex min-h-screen items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <img src="/brand/logo-full-dark.png" alt="Artizia" className="mb-10 w-[160px]" />
-        <h1 className="display mb-2 text-[34px]">Choose a new password</h1>
+        <h1 className="display mb-2 text-[26px]">Choose a new password</h1>
         <p className="mb-6 text-[14px] text-muted">Hi {user.name.split(' ')[0]}, please replace the temporary password before continuing.</p>
         <PasswordForm submitLabel="Save and continue" onDone={() => qc.invalidateQueries({ queryKey: keys.me })} />
       </div>

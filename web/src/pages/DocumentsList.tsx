@@ -42,10 +42,10 @@ export function DocumentsListPage({ type }: { type: DocType }) {
         title={isPI ? 'Proforma Invoices' : 'Final Invoices'}
         subtitle={isPI ? 'Every quotation sent to clients. Approved ones convert to a Final Invoice in one click.' : 'Invoices are created by converting an approved Proforma Invoice — nothing is typed twice.'}
         actions={isPI ? (
-          <Link to="/documents/new"><Button variant="primary" icon={<FilePlus2 className="size-4 text-gold-light" />}>New Proforma Invoice</Button></Link>
+          <Link to="/documents/new"><Button variant="primary" icon={<FilePlus2 className="size-4 text-accent-light" />}>New Proforma Invoice</Button></Link>
         ) : (
           <>
-            <Link to="/proformas?status=approved"><Button variant="primary" icon={<ReceiptText className="size-4 text-gold-light" />}>Convert an approved PI</Button></Link>
+            <Link to="/proformas?status=approved"><Button variant="primary" icon={<ReceiptText className="size-4 text-accent-light" />}>Convert an approved PI</Button></Link>
             <Link to="/documents/new?type=invoice"><Button variant="ghost">Blank invoice</Button></Link>
           </>
         )}
@@ -90,7 +90,7 @@ export function DocumentsListPage({ type }: { type: DocType }) {
           <div className="card hidden overflow-hidden md:block">
             <table className="w-full text-[13.5px]">
               <thead>
-                <tr className="border-b border-line bg-sand-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
+                <tr className="border-b border-line bg-neutral-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
                   <th className="px-4 py-3 font-medium">{isPI ? 'PI no.' : 'Invoice no.'}</th>
                   <th className="px-4 py-3 font-medium">Client</th>
                   <th className="px-4 py-3 font-medium">Date</th>
@@ -103,11 +103,11 @@ export function DocumentsListPage({ type }: { type: DocType }) {
               </thead>
               <tbody className="divide-y divide-line">
                 {data.rows.map((d) => (
-                  <tr key={d.id} className="cursor-pointer transition-colors hover:bg-sand-50" onClick={() => nav(`/documents/${d.id}`)}>
+                  <tr key={d.id} className="cursor-pointer transition-colors hover:bg-neutral-50" onClick={() => nav(`/documents/${d.id}`)}>
                     <td className="px-4 py-3">
                       <div className="font-medium text-ink">{d.number || <span className="text-muted">Draft</span>}</div>
                       {d.type === 'invoice' && d.sourceNumber ? <div className="text-[11.5px] text-muted">from {d.sourceNumber}</div> : null}
-                      {d.type === 'proforma' && d.convertedTo ? <div className="text-[11.5px] text-gold-dark">→ {d.convertedTo.number || 'invoice draft'}</div> : null}
+                      {d.type === 'proforma' && d.convertedTo ? <div className="text-[11.5px] text-accent-dark">→ {d.convertedTo.number || 'invoice draft'}</div> : null}
                     </td>
                     <td className="max-w-[260px] px-4 py-3">
                       <div className="truncate text-ink">{d.clientName}</div>
@@ -127,7 +127,7 @@ export function DocumentsListPage({ type }: { type: DocType }) {
                         <IconButton label="Download PDF" onClick={() => downloadPdf(d.id).catch((e) => toast.error(errorMessage(e)))}><Download className="size-4" /></IconButton>
                         {(isPI && d.status !== 'converted') || d.status === 'draft' ? <IconButton label="Edit" onClick={() => nav(`/documents/${d.id}/edit`)}><Pencil className="size-4" /></IconButton> : <span className="size-8" />}
                         {isPI && d.status === 'approved' ? (
-                          <Button size="xs" variant="gold" onClick={() => nav(`/documents/${d.id}?convert=1`)} icon={<ArrowRight className="size-3.5" />}>Convert</Button>
+                          <Button size="xs" variant="accent" onClick={() => nav(`/documents/${d.id}?convert=1`)} icon={<ArrowRight className="size-3.5" />}>Convert</Button>
                         ) : null}
                       </div>
                     </td>

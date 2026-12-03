@@ -1,0 +1,54 @@
+/* Printable Proforma Request (see RequestSheet.tsx) — same look as the PDF (Open Sans, black and greys); 5px corners. */
+.rq-sheet { display: none; }
+
+@media print {
+  body.print-request > *:not(.rq-sheet) { display: none !important; }
+  body.print-request { background: #fff !important; }
+  body.print-request .rq-sheet { display: block; }
+}
+
+@page { size: A4; margin: 12mm 12mm 14mm; }
+
+.rq-sheet {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: #333333;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.rq-sheet b { font-weight: 500; color: #111111; }
+.rq-sheet p { margin: 0; }
+
+.rq-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16pt; }
+.rq-logo { width: 148pt; height: 37pt; object-fit: contain; object-position: left; }
+.rq-title { font-weight: 600; font-size: 16pt; letter-spacing: 1.4pt; text-transform: uppercase; color: #111111; line-height: 1.2; text-align: right; }
+.rq-meta { display: flex; justify-content: flex-end; gap: 16pt; margin-top: 6pt; text-align: right; font-size: 9pt; }
+.rq-label { font-size: 6.3pt; font-weight: 500; letter-spacing: 0.8pt; color: #666666; text-transform: uppercase; margin-bottom: 2pt; }
+.rq-rule { height: 0.8pt; background: #111111; margin: 14pt 0; }
+
+.rq-parties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14pt; margin-bottom: 14pt; font-size: 7.8pt; color: #666666; }
+.rq-name { font-size: 9.5pt; font-weight: 500; color: #111111; margin-bottom: 2pt; }
+.rq-kv { display: flex; gap: 6pt; margin-bottom: 2.5pt; }
+.rq-kv span { width: 58pt; flex: none; font-size: 7.4pt; }
+.rq-kv b { font-weight: 400; }
+
+.rq-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 5pt; }
+.rq-table thead { display: table-header-group; }
+.rq-table th { background: #f2f2f2; padding: 5.5pt 4pt; font-size: 6.2pt; font-weight: 500; letter-spacing: 0.8pt; color: #666666; text-transform: uppercase; text-align: left; }
+.rq-table th:first-child { border-radius: 5px 0 0 5px; }
+.rq-table th:last-child { border-radius: 0 5px 5px 0; }
+.rq-table td { padding: 6pt 4pt; border-bottom: 0.6pt solid #eeeeee; vertical-align: top; font-size: 7.9pt; }
+.rq-table tr { break-inside: avoid; page-break-inside: avoid; }
+.rq-r { text-align: right !important; }
+.rq-faint { color: #8f8f8f; }
+.rq-swatch { display: block; width: 40pt; height: 40pt; border-radius: 5px; object-fit: cover; background: #f5f5f5; }
+.rq-qr { display: block; width: 42pt; height: 42pt; }
+.rq-prod { font-size: 9pt; font-weight: 500; color: #111111; }
+.rq-sub { font-size: 6.6pt; color: #8f8f8f; margin-top: 1.5pt; }
+
+.rq-empty { background: #f5f5f5; border-radius: 5px; padding: 14pt 12pt; text-align: center; color: #666666; }
+.rq-section { margin-top: 14pt; break-inside: avoid; }
+.rq-note { margin-top: 16pt; background: #f5f5f5; border-radius: 5px; padding: 8pt 10pt; break-inside: avoid; }
+.rq-foot { display: flex; justify-content: space-between; gap: 12pt; margin-top: 20pt; padding-top: 7pt; border-top: 0.6pt solid #e5e5e5; font-size: 6.6pt; letter-spacing: 0.4pt; color: #8f8f8f; }

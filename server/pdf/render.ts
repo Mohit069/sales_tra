@@ -5,6 +5,7 @@ import { Font, renderToBuffer } from '@react-pdf/renderer';
 import { config } from '../config';
 import { DocumentPdf, type ImageMap } from '../../shared/pdf/DocumentPdf';
 import { pdfFileName, pdfImagePaths } from '../../shared/pdf/filename';
+import { PDF_FONT, PDF_FONT_FILES } from '../../shared/pdf/theme';
 import type { RenderModel } from '../../shared/types';
 
 export { pdfFileName };
@@ -13,23 +14,7 @@ let fontsReady = false;
 function registerFonts() {
   if (fontsReady) return;
   const f = (n: string) => path.join(config.assetsDir, 'fonts', n);
-  Font.register({
-    family: 'Jost',
-    fonts: [
-      { src: f('Jost-300.ttf'), fontWeight: 300 },
-      { src: f('Jost-400.ttf'), fontWeight: 400 },
-      { src: f('Jost-500.ttf'), fontWeight: 500 },
-      { src: f('Jost-600.ttf'), fontWeight: 600 },
-    ],
-  });
-  Font.register({
-    family: 'Cormorant',
-    fonts: [
-      { src: f('Cormorant-500.ttf'), fontWeight: 500 },
-      { src: f('Cormorant-600.ttf'), fontWeight: 600 },
-      { src: f('Cormorant-500i.ttf'), fontWeight: 500, fontStyle: 'italic' },
-    ],
-  });
+  Font.register({ family: PDF_FONT, fonts: PDF_FONT_FILES.map((x) => ({ src: f(x.file), fontWeight: x.fontWeight })) });
   Font.registerHyphenationCallback((word) => [word]);
   fontsReady = true;
 }

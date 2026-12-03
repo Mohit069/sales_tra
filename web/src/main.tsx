@@ -37,7 +37,7 @@ function RouteError() {
   const error = useRouteError() as Error;
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="display text-[32px]">Something went wrong</h1>
+      <h1 className="display text-[24px]">Something went wrong</h1>
       <p className="max-w-md text-[14px] text-muted">{error?.message || 'This page could not be displayed.'}</p>
       <div className="flex gap-2">
         <Button onClick={() => window.location.reload()}>Reload</Button>
@@ -51,8 +51,8 @@ function NotFound() {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
       <div className="eyebrow">404</div>
-      <h1 className="display text-[36px]">Page not found</h1>
-      <Link to="/" className="text-[14px] text-gold-dark hover:text-ink">Back to Artizia →</Link>
+      <h1 className="display text-[26px]">Page not found</h1>
+      <Link to="/" className="text-[14px] text-accent-dark hover:text-ink">Back to Artizia →</Link>
     </div>
   );
 }

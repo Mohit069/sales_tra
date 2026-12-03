@@ -31,7 +31,7 @@ export function ClientsPage() {
   return (
     <div>
       <PageHeader eyebrow="Relationships" title="Clients" subtitle="Architects, designers, dealers, builders and homeowners — with every quotation, invoice and price you’ve given them."
-        actions={<Button variant="primary" onClick={() => setCreating(true)} icon={<Plus className="size-4 text-gold-light" />}>New client</Button>} />
+        actions={<Button variant="primary" onClick={() => setCreating(true)} icon={<Plus className="size-4 text-accent-light" />}>New client</Button>} />
       <div className="mb-4 flex flex-col gap-3">
         <div className="relative max-w-xl">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
@@ -48,7 +48,7 @@ export function ClientsPage() {
         <div className="card overflow-hidden">
           <table className="w-full text-[13.5px]">
             <thead>
-              <tr className="border-b border-line bg-sand-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
+              <tr className="border-b border-line bg-neutral-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
                 <th className="px-4 py-3 font-medium">Client</th>
                 <th className="hidden px-4 py-3 font-medium md:table-cell">Contact</th>
                 <th className="hidden px-4 py-3 font-medium lg:table-cell">Type</th>
@@ -60,7 +60,7 @@ export function ClientsPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {data.map((c) => (
-                <tr key={c.id} className="cursor-pointer hover:bg-sand-50" onClick={() => nav(`/clients/${c.id}`)}>
+                <tr key={c.id} className="cursor-pointer hover:bg-neutral-50" onClick={() => nav(`/clients/${c.id}`)}>
                   <td className="px-4 py-3">
                     <div className="font-medium">{c.name}</div>
                     <div className="text-[11.5px] text-muted">{[c.state, c.gstin].filter(Boolean).join(' · ') || '—'}</div>
@@ -109,7 +109,7 @@ export function ClientDetailPage() {
       <div className="card mb-6 p-5 sm:p-6">
         <ClientCard client={c} onEdit={() => setEditing(true)} />
         <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
-          <Link to={`/documents/new?client=${c.id}`}><Button variant="primary" icon={<FilePlus2 className="size-4 text-gold-light" />}>New Proforma Invoice</Button></Link>
+          <Link to={`/documents/new?client=${c.id}`}><Button variant="primary" icon={<FilePlus2 className="size-4 text-accent-light" />}>New Proforma Invoice</Button></Link>
           {c.phone ? <a href={`tel:${c.phone}`}><Button icon={<Phone className="size-4" />}>Call</Button></a> : null}
           {phone ? <a href={`https://wa.me/${phone.length === 10 ? `91${phone}` : phone}`} target="_blank" rel="noopener noreferrer"><Button icon={<MessageCircle className="size-4" />}>WhatsApp</Button></a> : null}
           {c.email ? <a href={`mailto:${c.email}`}><Button icon={<Mail className="size-4" />}>E-mail</Button></a> : null}
@@ -141,7 +141,7 @@ export function ClientDetailPage() {
             <ul className="divide-y divide-line">
               {documents.map((d) => (
                 <li key={d.id}>
-                  <Link to={`/documents/${d.id}`} className="flex items-center gap-4 px-5 py-3 hover:bg-sand-50">
+                  <Link to={`/documents/${d.id}`} className="flex items-center gap-4 px-5 py-3 hover:bg-neutral-50">
                     <div className="min-w-0 flex-1">
                       <div className="text-[14px] font-medium">{d.number || 'Draft'} <span className="font-normal text-muted">· {d.type === 'proforma' ? 'Proforma' : 'Final invoice'}</span></div>
                       <div className="truncate text-[12px] text-muted">{formatDate(d.issueDate)}{d.reference ? ` · ${d.reference}` : ''} · {d.itemCount} item{d.itemCount === 1 ? '' : 's'}{d.sourceNumber ? ` · from ${d.sourceNumber}` : ''}{d.convertedTo ? ` · → ${d.convertedTo.number || 'invoice draft'}` : ''}</div>
@@ -162,7 +162,7 @@ export function ClientDetailPage() {
           {!products.length ? <EmptyState title="No products quoted yet" /> : (
             <table className="w-full text-[13.5px]">
               <thead>
-                <tr className="border-b border-line bg-sand-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
+                <tr className="border-b border-line bg-neutral-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
                   <th className="px-4 py-3 font-medium">Product</th>
                   <th className="px-4 py-3 text-right font-medium">Last price</th>
                   <th className="hidden px-4 py-3 text-right font-medium sm:table-cell">Quoted qty</th>
@@ -175,7 +175,7 @@ export function ClientDetailPage() {
                   <tr key={`${p.productId}-${p.name}`}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        {p.imageThumb ? <img src={upl(p.imageThumb)} alt="" className="size-10 rounded-md object-cover" /> : <div className="size-10 rounded-md bg-sand-100" />}
+                        {p.imageThumb ? <img src={upl(p.imageThumb)} alt="" className="size-10 rounded-md object-cover" /> : <div className="size-10 rounded-md bg-neutral-100" />}
                         <div><div className="font-medium">{p.name}</div><div className="text-[11.5px] text-muted">{[p.code ? `No. ${p.code}` : null, p.collection].filter(Boolean).join(' · ')} · {p.times} time{p.times === 1 ? '' : 's'}</div></div>
                       </div>
                     </td>

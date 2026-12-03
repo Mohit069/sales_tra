@@ -56,8 +56,8 @@ export function DocumentEditorPage() {
 function Locked({ doc }: { doc: DocumentFull }) {
   return (
     <div className="mx-auto max-w-lg py-16 text-center">
-      <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-md bg-sand-100 text-gold-dark"><Lock className="size-5" /></div>
-      <h1 className="display text-[30px]">{doc.number} is locked</h1>
+      <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-md bg-neutral-100 text-accent-dark"><Lock className="size-5" /></div>
+      <h1 className="display text-[22px]">{doc.number} is locked</h1>
       <p className="mt-2 text-[14px] text-muted">
         {doc.type === 'proforma' ? 'This Proforma Invoice has been converted into a Final Invoice, so it is kept exactly as it was sent. Duplicate it to prepare a revised quotation.' : 'Issued invoices are locked to keep your records accurate. An administrator can make corrections.'}
       </p>
@@ -163,10 +163,10 @@ function Editor({ initial, type, settings: s, products, users, me, clientParam, 
         </div>
       ) : null}
       {doc.type === 'invoice' && doc.sourceDocument && doc.status === 'draft' ? (
-        <div className="flex gap-3 rounded-md border border-gold-light bg-gold-50 px-4 py-3 text-[13.5px] text-ink-2">
-          <FileCheck2 className="mt-0.5 size-4 shrink-0 text-gold-dark" />
+        <div className="flex gap-3 rounded-md border border-accent-light bg-accent-50 px-4 py-3 text-[13.5px] text-ink-2">
+          <FileCheck2 className="mt-0.5 size-4 shrink-0 text-accent-dark" />
           <div>
-            Converted from Proforma Invoice <Link className="font-medium text-gold-dark underline-offset-2 hover:underline" to={`/documents/${doc.sourceDocument.id}`}>{doc.sourceDocument.number}</Link> — client, products, images, prices, discounts, taxes, notes and terms were copied.
+            Converted from Proforma Invoice <Link className="font-medium text-accent-dark underline-offset-2 hover:underline" to={`/documents/${doc.sourceDocument.id}`}>{doc.sourceDocument.number}</Link> — client, products, images, prices, discounts, taxes, notes and terms were copied.
             Check the final quantities, pricing, shipping and payment details, then <b>issue</b> the invoice to give it its number.
           </div>
         </div>
@@ -184,7 +184,7 @@ function Editor({ initial, type, settings: s, products, users, me, clientParam, 
       <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="display text-[34px] sm:text-[38px]">{doc.number ? doc.number : doc.id ? `Draft ${label}` : `New ${label}`}</h1>
+            <h1 className="display text-[26px] sm:text-[28px]">{doc.number ? doc.number : doc.id ? `Draft ${label}` : `New ${label}`}</h1>
             {doc.id ? <StatusBadge status={doc.status} /> : null}
             {dirty ? <Badge tone="warning">Unsaved changes</Badge> : doc.id ? <Badge tone="muted">All changes saved</Badge> : null}
           </div>
@@ -200,22 +200,22 @@ function Editor({ initial, type, settings: s, products, users, me, clientParam, 
           ].filter((o) => o.value !== 'split' || window.innerWidth >= 1536) as any} />
           <Button onClick={() => save()} loading={saving} icon={<Save className="size-4" />}>Save draft</Button>
           {doc.type === 'invoice' && doc.status === 'draft' ? (
-            <Button variant="gold" onClick={() => save('issue')} disabled={saving} icon={<FileCheck2 className="size-4" />}>Save & issue</Button>
+            <Button variant="accent" onClick={() => save('issue')} disabled={saving} icon={<FileCheck2 className="size-4" />}>Save & issue</Button>
           ) : (
-            <Button variant="primary" onClick={() => save('view')} disabled={saving} icon={<Eye className="size-4 text-gold-light" />}>Save & open</Button>
+            <Button variant="primary" onClick={() => save('view')} disabled={saving} icon={<Eye className="size-4 text-accent-light" />}>Save & open</Button>
           )}
         </div>
       </div>
 
       {view === 'preview' ? (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="min-w-0 rounded-md bg-sand-100 p-3 sm:p-6"><DocumentPaper m={model} /></div>
+          <div className="min-w-0 rounded-md border border-line bg-white p-3 sm:p-6"><DocumentPaper m={model} /></div>
           <SummaryPanel doc={doc} totals={totals} treatment={treatment} model={model} settings={s} onSave={() => save()} saving={saving} onEdit={() => setView('edit')} />
         </div>
       ) : view === 'split' ? (
         <div className="grid grid-cols-2 gap-6">
           {editor}
-          <div className="sticky top-20 max-h-[calc(100vh-6rem)] self-start overflow-y-auto rounded-md bg-sand-100 p-4 scroll-thin"><DocumentPaper m={model} /></div>
+          <div className="sticky top-20 max-h-[calc(100vh-6rem)] self-start overflow-y-auto rounded-md border border-line bg-white p-4 scroll-thin"><DocumentPaper m={model} /></div>
         </div>
       ) : (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -283,11 +283,11 @@ function ProductPicker({ open, onClose, onAdd }: { open: boolean; onClose: () =>
   const toggle = (id: number) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-ivory" role="dialog" aria-modal="true" aria-label="Add products">
+    <div className="fixed inset-0 z-50 flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Add products">
       <div className="flex items-center justify-between gap-4 border-b border-line bg-white px-4 py-3 sm:px-8">
         <div>
           <div className="eyebrow">Add to quotation</div>
-          <div className="display text-[26px]">Choose surfaces</div>
+          <div className="display text-[20px]">Choose surfaces</div>
         </div>
         <IconButton label="Close" onClick={onClose}><X className="size-5" /></IconButton>
       </div>
@@ -297,7 +297,7 @@ function ProductPicker({ open, onClose, onAdd }: { open: boolean; onClose: () =>
       <div className="flex items-center gap-3 border-t border-line bg-white px-4 py-3 sm:px-8">
         <div className="flex-1 text-[13.5px] text-muted">{sel.length ? `${sel.length} selected — each is added as its own line; you can add the same surface again with different specs.` : 'Tap + on the surfaces you want to add.'}</div>
         <Button variant="ghost" onClick={onClose}>Cancel</Button>
-        <Button variant="primary" disabled={!sel.length} onClick={() => { onAdd(sel.map((id) => products!.find((p) => p.id === id)!).filter(Boolean)); onClose(); }} icon={<Plus className="size-4 text-gold-light" />}>
+        <Button variant="primary" disabled={!sel.length} onClick={() => { onAdd(sel.map((id) => products!.find((p) => p.id === id)!).filter(Boolean)); onClose(); }} icon={<Plus className="size-4 text-accent-light" />}>
           Add {sel.length || ''} to quotation
         </Button>
       </div>
@@ -324,14 +324,14 @@ function ItemsSection({ doc, setDoc, settings: s, products, totals, noTax }: { d
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div><div className="eyebrow">Step 2</div><h2 className="mt-1 text-[16px] font-medium">Products <span className="text-muted">({doc.items.length})</span></h2></div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="primary" onClick={() => setPicker(true)} icon={<Gem className="size-4 text-gold-light" />}>Add from catalogue</Button>
+          <Button variant="primary" onClick={() => setPicker(true)} icon={<Gem className="size-4 text-accent-light" />}>Add from catalogue</Button>
           <Button onClick={() => setDoc((d) => ({ ...d, items: [...d.items, customItem(s)] }))} icon={<PackagePlus className="size-4" />}>Custom item</Button>
         </div>
       </div>
       {!doc.items.length ? (
-        <button onClick={() => setPicker(true)} className="flex w-full flex-col items-center gap-2 rounded-md border border-dashed border-line-strong px-6 py-12 text-center hover:border-gold hover:bg-gold-50/40">
-          <Gem className="size-6 text-gold" strokeWidth={1.5} />
-          <span className="display text-[22px]">Add Artizia surfaces</span>
+        <button onClick={() => setPicker(true)} className="flex w-full flex-col items-center gap-2 rounded-md border border-dashed border-line-strong px-6 py-12 text-center hover:border-accent hover:bg-accent-50/40">
+          <Gem className="size-6 text-accent" strokeWidth={1.5} />
+          <span className="display text-[17px]">Add Artizia surfaces</span>
           <span className="text-[13px] text-muted">Pick from the catalogue — images, codes and specifications are filled in for you.</span>
         </button>
       ) : (
@@ -362,13 +362,13 @@ function ItemRow({ i, it, count, settings: s, currency, product, line, noTax, on
   const rates = s.tax.rates.some((r) => r.rate === it.taxRate) ? s.tax.rates : [...s.tax.rates, { label: `GST ${it.taxRate}%`, rate: it.taxRate }];
   const listId = `l${i}`;
   return (
-    <div className="group rounded-md border border-line bg-sand-50/50 p-3.5 transition-colors focus-within:border-line-strong focus-within:bg-white sm:p-4">
+    <div className="group rounded-md border border-line bg-neutral-50/50 p-3.5 transition-colors focus-within:border-line-strong focus-within:bg-white sm:p-4">
       <div className="flex items-start gap-3.5">
         <div className="relative shrink-0">
           {it.imageThumb || it.imageSwatch ? (
             <img src={upl(it.imageSwatch || it.imageThumb)} alt="" className="size-16 rounded-md object-cover ring-1 ring-black/5" />
           ) : (
-            <div className="flex size-16 items-center justify-center rounded-md bg-sand-100 text-faint"><PackagePlus className="size-5" /></div>
+            <div className="flex size-16 items-center justify-center rounded-md bg-neutral-100 text-faint"><PackagePlus className="size-5" /></div>
           )}
           <span className="num absolute -left-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md bg-ink text-[10.5px] text-white">{i + 1}</span>
         </div>
@@ -381,16 +381,16 @@ function ItemRow({ i, it, count, settings: s, currency, product, line, noTax, on
           ) : (
             <>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="display text-[21px] leading-tight">{it.name}</span>
+                <span className="display text-[16px] leading-tight">{it.name}</span>
                 {it.code ? <span className="text-[12.5px] tracking-wide text-muted">No. {it.code}</span> : null}
               </div>
               <div className="text-[12px] text-muted">{[it.collection ? `${it.collection} Collection` : null, product?.colourFamily].filter(Boolean).join(' · ')}</div>
             </>
           )}
-          {it.isCustom ? <Badge tone="gold" className="mt-1.5">Custom item</Badge> : null}
+          {it.isCustom ? <Badge tone="accent" className="mt-1.5">Custom item</Badge> : null}
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
-          <IconButton label="Add note" onClick={() => setNoteOpen((v) => !v)} className={it.note ? 'text-gold-dark' : ''}><StickyNote className="size-4" /></IconButton>
+          <IconButton label="Add note" onClick={() => setNoteOpen((v) => !v)} className={it.note ? 'text-accent-dark' : ''}><StickyNote className="size-4" /></IconButton>
           <IconButton label="Duplicate line (same product, different specs)" onClick={onDuplicate}><Copy className="size-4" /></IconButton>
           <IconButton label="Move up" onClick={() => onMove(-1)} disabled={i === 0} className="hidden sm:inline-flex"><ArrowUp className="size-4" /></IconButton>
           <IconButton label="Move down" onClick={() => onMove(1)} disabled={i === count - 1} className="hidden sm:inline-flex"><ArrowDown className="size-4" /></IconButton>
@@ -443,7 +443,7 @@ function ItemRow({ i, it, count, settings: s, currency, product, line, noTax, on
           <div className="flex">
             <NumberInput sm value={it.discountValue} onChange={(v) => onChange({ discountValue: v ?? 0 })} className="min-w-0 rounded-r-none" aria-label="Discount" />
             <button type="button" onClick={() => onChange({ discountType: it.discountType === 'percent' ? 'amount' : 'percent' })}
-              className="h-8 shrink-0 rounded-r-md border border-l-0 border-line-strong bg-sand-100 px-2.5 text-[12.5px] font-medium text-ink-2 hover:bg-sand-200" title="Switch between % and amount">
+              className="h-8 shrink-0 rounded-r-md border border-l-0 border-line-strong bg-neutral-100 px-2.5 text-[12.5px] font-medium text-ink-2 hover:bg-neutral-200" title="Switch between % and amount">
               {it.discountType === 'percent' ? '%' : currency === 'INR' ? '₹' : currency}
             </button>
           </div>
@@ -481,7 +481,7 @@ function AdjustmentsSection({ doc, patch, settings: s }: { doc: EditorDoc; patch
           <div className="flex">
             <NumberInput value={doc.additionalDiscountValue} onChange={(v) => patch({ additionalDiscountValue: v ?? 0 })} className="rounded-r-none" />
             <button type="button" onClick={() => patch({ additionalDiscountType: doc.additionalDiscountType === 'percent' ? 'amount' : 'percent' })}
-              className="h-[38px] shrink-0 rounded-r-md border border-l-0 border-line-strong bg-sand-100 px-3 text-[13px] font-medium hover:bg-sand-200">
+              className="h-[38px] shrink-0 rounded-r-md border border-l-0 border-line-strong bg-neutral-100 px-3 text-[13px] font-medium hover:bg-neutral-200">
               {doc.additionalDiscountType === 'percent' ? '%' : doc.currency === 'INR' ? '₹' : doc.currency}
             </button>
           </div>
@@ -529,13 +529,13 @@ function DetailsSection({ doc, patch, settings: s, users, isAdmin }: { doc: Edit
         </Field>
         {doc.type === 'proforma' ? (
           <Field label="Valid until" hint={
-            <span className="flex gap-2">{[7, 15, 30].map((n) => <button key={n} type="button" className="text-gold-dark hover:text-ink" onClick={() => patch({ validUntil: addDaysISO(doc.issueDate, n) })}>+{n} days</button>)}</span>
+            <span className="flex gap-2">{[7, 15, 30].map((n) => <button key={n} type="button" className="text-accent-dark hover:text-ink" onClick={() => patch({ validUntil: addDaysISO(doc.issueDate, n) })}>+{n} days</button>)}</span>
           }>
             <Input type="date" value={doc.validUntil || ''} onChange={(e) => patch({ validUntil: e.target.value || null })} />
           </Field>
         ) : (
           <Field label="Payment due date" hint={
-            <span className="flex gap-2">{[0, 15, 30].map((n) => <button key={n} type="button" className="text-gold-dark hover:text-ink" onClick={() => patch({ dueDate: addDaysISO(doc.issueDate, n) })}>{n ? `+${n} days` : 'On receipt'}</button>)}</span>
+            <span className="flex gap-2">{[0, 15, 30].map((n) => <button key={n} type="button" className="text-accent-dark hover:text-ink" onClick={() => patch({ dueDate: addDaysISO(doc.issueDate, n) })}>{n ? `+${n} days` : 'On receipt'}</button>)}</span>
           }>
             <Input type="date" value={doc.dueDate || ''} onChange={(e) => patch({ dueDate: e.target.value || null })} />
           </Field>
@@ -584,7 +584,7 @@ function DetailsSection({ doc, patch, settings: s, users, isAdmin }: { doc: Edit
           <Textarea rows={3} value={doc.terms || ''} onChange={(e) => patch({ terms: e.target.value || null })} />
         </Field>
       </div>
-      <div className="mt-4 rounded-md border border-amber-200 bg-amber-50/60 p-4">
+      <div className="mt-4 rounded-md border border-orange-200 bg-orange-50/60 p-4">
         <Field label={<span className="flex items-center gap-1.5"><Lock className="size-3.5" />Internal notes — never printed or shared with the client</span>}>
           <Textarea rows={2} value={doc.internalNotes || ''} onChange={(e) => patch({ internalNotes: e.target.value || null })} className="bg-white" placeholder="Negotiation notes, cost remarks, follow-ups…" />
         </Field>
@@ -609,38 +609,38 @@ function SummaryPanel({ doc, totals, treatment, model, settings: s, onSave, savi
   return (
     <aside className="hidden self-start xl:sticky xl:top-20 xl:block">
       <div className="card overflow-hidden">
-        <div className="border-b border-line bg-sand-50 px-5 py-4">
+        <div className="border-b border-line bg-neutral-50 px-5 py-4">
           <div className="eyebrow">Summary</div>
           <div className="mt-1 text-[12.5px] text-muted">{doc.items.length} line{doc.items.length === 1 ? '' : 's'} · {doc.client.name || 'No client yet'}</div>
         </div>
         <div className="px-5 py-4">
           <div className="space-y-1.5 text-[13.5px]">
             {rows.map((r, i) => r.kind === 'grand' ? (
-              <div key={i} className="!mt-3 flex items-baseline justify-between border-y border-gold py-3">
-                <span className="display text-[20px]">{r.label}</span>
+              <div key={i} className="!mt-3 flex items-baseline justify-between border-y border-accent py-3">
+                <span className="display text-[16px]">{r.label}</span>
                 <span className="num text-[20px] font-semibold">{r.value}</span>
               </div>
             ) : (
-              <div key={i} className={cn('flex justify-between gap-3', r.kind === 'muted' && 'text-muted', r.kind === 'sub' && 'border-t border-line pt-2 font-medium', r.kind === 'balance' && 'rounded-md bg-sand-100 px-2 py-1.5 font-medium')}>
+              <div key={i} className={cn('flex justify-between gap-3', r.kind === 'muted' && 'text-muted', r.kind === 'sub' && 'border-t border-line pt-2 font-medium', r.kind === 'balance' && 'rounded-md bg-neutral-100 px-2 py-1.5 font-medium')}>
                 <span>{r.label}</span><span className="num whitespace-nowrap">{r.value}</span>
               </div>
             ))}
           </div>
           <p className="mt-3 text-[12px] italic leading-snug text-muted">{totalInWords(model)}</p>
-          <div className="mt-4 flex items-start gap-2 rounded-md bg-sand-50 px-3 py-2.5 text-[12px] text-ink-2">
-            <Info className="mt-0.5 size-3.5 shrink-0 text-gold-dark" />
+          <div className="mt-4 flex items-start gap-2 rounded-md bg-neutral-50 px-3 py-2.5 text-[12px] text-ink-2">
+            <Info className="mt-0.5 size-3.5 shrink-0 text-accent-dark" />
             <span>{TREATMENT_LABEL[treatment]}{treatment !== 'none' && pos ? ` — supplier in ${companyState}, place of supply ${pos}` : ''}</span>
           </div>
         </div>
-        <div className="flex flex-col gap-2 border-t border-line bg-sand-50 px-5 py-4">
+        <div className="flex flex-col gap-2 border-t border-line bg-neutral-50 px-5 py-4">
           {onPreview ? <Button variant="secondary" onClick={onPreview} icon={<Eye className="size-4" />}>Preview document</Button> : null}
           {onEdit ? <Button variant="secondary" onClick={onEdit} icon={<PenLine className="size-4" />}>Back to editing</Button> : null}
-          <Button variant="primary" onClick={onSave} loading={saving} icon={<Save className="size-4 text-gold-light" />}>Save draft</Button>
+          <Button variant="primary" onClick={onSave} loading={saving} icon={<Save className="size-4 text-accent-light" />}>Save draft</Button>
           <p className="text-center text-[11px] text-faint">Ctrl + S saves at any time</p>
         </div>
       </div>
       {totals.grandTotal > 0 && doc.items.some((i) => !i.rate) ? (
-        <p className="mt-3 flex gap-2 text-[12px] text-amber-800"><AlertTriangle className="size-3.5 shrink-0" /> Some lines have no rate yet.</p>
+        <p className="mt-3 flex gap-2 text-[12px] text-orange-700"><AlertTriangle className="size-3.5 shrink-0" /> Some lines have no rate yet.</p>
       ) : null}
     </aside>
   );

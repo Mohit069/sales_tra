@@ -1,34 +1,30 @@
 @import 'tailwindcss';
 
-/* Same font files as the PDF renderer → preview and PDF match */
-@font-face { font-family: 'Jost'; src: url('/fonts/Jost-300.ttf') format('truetype'); font-weight: 300; font-display: swap; }
-@font-face { font-family: 'Jost'; src: url('/fonts/Jost-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Jost'; src: url('/fonts/Jost-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Jost'; src: url('/fonts/Jost-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-500i.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: swap; }
+/* Open Sans — the same font files the PDF engine uses, so screen and PDF match.
+   "openSans Fallback" is Arial resized to Open Sans' measurements, so nothing jumps while the font loads. */
+@font-face { font-family: 'openSans'; src: url('/fonts/OpenSans-400.ttf') format('truetype'); font-weight: 300 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'openSans'; src: url('/fonts/OpenSans-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'openSans'; src: url('/fonts/OpenSans-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'openSans'; src: url('/fonts/OpenSans-700.ttf') format('truetype'); font-weight: 700 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'openSans'; src: url('/fonts/OpenSans-400i.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'openSans Fallback'; src: local('Arial'); ascent-override: 101.65%; descent-override: 27.86%; line-gap-override: 0%; size-adjust: 105.15%; }
 
 @theme {
-  --font-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: openSans, "openSans Fallback", sans-serif;
+  --font-serif: openSans, "openSans Fallback", sans-serif;
 
-  --color-ivory: #f8f6f1;
+  /* black, white and greys only */
   --color-paper: #ffffff;
-  --color-sand-50: #faf8f4;
-  --color-sand-100: #f4f0e8;
-  --color-sand-200: #ebe5da;
-  --color-sand-300: #ddd5c6;
-  --color-line: #e8e3da;
-  --color-line-strong: #d9d2c5;
-  --color-ink: #1e1c1a;
-  --color-ink-2: #3a3632;
-  --color-muted: #75706a;
-  --color-faint: #a29c93;
-  --color-gold: #a8894f;
-  --color-gold-dark: #8a6c3a;
-  --color-gold-light: #e6d9bd;
-  --color-gold-50: #f8f3e8;
+  --color-line: #e5e5e5;
+  --color-line-strong: #d4d4d4;
+  --color-ink: #111111;
+  --color-ink-2: #333333;
+  --color-muted: #666666;
+  --color-faint: #8f8f8f;
+  --color-accent: #111111;
+  --color-accent-dark: #111111;
+  --color-accent-light: #e5e5e5;
+  --color-accent-50: #f5f5f5;
 
   /* one corner radius everywhere: every rounded-* size is 5px */
   --radius-xs: 5px;
@@ -39,36 +35,36 @@
   --radius-2xl: 5px;
   --radius-3xl: 5px;
   --radius-4xl: 5px;
-  --shadow-soft: 0 1px 2px rgb(30 28 26 / 0.04), 0 2px 8px rgb(30 28 26 / 0.04);
-  --shadow-lift: 0 2px 6px rgb(30 28 26 / 0.06), 0 12px 32px rgb(30 28 26 / 0.08);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 4px 12px rgb(0 0 0 / 0.08), 0 16px 40px rgb(0 0 0 / 0.08);
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--color-ivory);
+    background: #ffffff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: var(--color-gold-light); color: var(--color-ink); }
+  ::selection { background: #e5e5e5; color: var(--color-ink); }
   input, select, textarea, button { font: inherit; color: inherit; }
   input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 }
 
 @layer components {
   .eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
+    font-size: 11px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-weight: 500;
-    color: var(--color-gold-dark);
+    font-weight: 600;
+    color: var(--color-muted);
   }
-  .display { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.01em; line-height: 1.05; font-variant-numeric: lining-nums; }
+  .display { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; color: var(--color-ink); }
   .field {
     width: 100%;
     height: 38px;
@@ -79,20 +75,20 @@
     font-size: 14px;
     transition: border-color .15s, box-shadow .15s;
   }
-  .field:hover { border-color: #c9c0b0; }
-  .field:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgb(168 137 79 / 0.15); }
-  .field[disabled] { background: var(--color-sand-50); color: var(--color-muted); }
+  .field:hover { border-color: #a3a3a3; }
+  .field:focus { border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(17 17 17 / 0.08); }
+  .field[disabled] { background: #fafafa; color: var(--color-muted); }
   textarea.field { height: auto; padding: 9px 11px; line-height: 1.5; resize: vertical; }
-  select.field { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2375706a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+  select.field { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
   .field-sm { height: 32px; font-size: 13px; padding: 0 9px; border-radius: 5px; }
   select.field-sm { padding-right: 26px; background-position: right 7px center; }
   .num { font-variant-numeric: tabular-nums; }
-  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-sand-300) transparent; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #d4d4d4 transparent; }
   .card { background: #fff; border: 1px solid var(--color-line); border-radius: 5px; }
 }
 
 /* checkerboard behind transparent previews */
-.img-skeleton { background: linear-gradient(110deg, #f1ede6 8%, #f8f6f1 18%, #f1ede6 33%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.img-skeleton { background: linear-gradient(110deg, #f0f0f0 8%, #f8f8f8 18%, #f0f0f0 33%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position-x: -200%; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

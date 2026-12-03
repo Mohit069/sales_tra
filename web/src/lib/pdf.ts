@@ -1,8 +1,9 @@
 import type { RenderModel } from '@shared/types';
 import type { PdfImageSrc } from '@shared/pdf/DocumentPdf';
-import type { RequestModel } from '@shared/pdf/RequestPdf';
+import type { RequestModel } from '@shared/request';
 import type { QrLabel } from '@shared/pdf/QrLabelsPdf';
 import { upl } from './api';
+import { PDF_FONT, PDF_FONT_FILES } from '@shared/pdf/theme';
 
 /**
  * Builds the A4 PDF in the browser with the same template the Node server used
@@ -28,27 +29,11 @@ async function toDataUrl(url: string): Promise<string | null> {
   }
 }
 
-/** The PDF engine (loaded on first use) with the Artizia fonts registered. */
+/** The PDF engine (loaded on first use) with Open Sans registered. */
 async function engine() {
   const [{ Font, pdf }, { createElement }] = await Promise.all([import('@react-pdf/renderer'), import('react')]);
   if (!fontsReady) {
-    Font.register({
-      family: 'Jost',
-      fonts: [
-        { src: '/fonts/Jost-300.ttf', fontWeight: 300 },
-        { src: '/fonts/Jost-400.ttf', fontWeight: 400 },
-        { src: '/fonts/Jost-500.ttf', fontWeight: 500 },
-        { src: '/fonts/Jost-600.ttf', fontWeight: 600 },
-      ],
-    });
-    Font.register({
-      family: 'Cormorant',
-      fonts: [
-        { src: '/fonts/Cormorant-500.ttf', fontWeight: 500 },
-        { src: '/fonts/Cormorant-600.ttf', fontWeight: 600 },
-        { src: '/fonts/Cormorant-500i.ttf', fontWeight: 500, fontStyle: 'italic' },
-      ],
-    });
+    Font.register({ family: PDF_FONT, fonts: PDF_FONT_FILES.map((x) => ({ src: `/fonts/${x.file}`, fontWeight: x.fontWeight })) });
     Font.registerHyphenationCallback((word) => [word]);
     fontsReady = true;
   }

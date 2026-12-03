@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { formatMoney, formatMoneyShort } from '@shared/format';
 import { cn } from './ui';
 
-/** Validated with the dataviz palette checker (light surface #fff): all checks pass. */
-export const SERIES = { quoted: '#b8862b', invoiced: '#3a68a8' };
+/** Validated with the dataviz palette checker (light surface #fff): all checks pass; orange is under 3:1, so the chart keeps its legend and hover values. */
+export const SERIES = { quoted: '#257de0', invoiced: '#f47230' };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const monthLabel = (ym: string, withYear = false) => {
@@ -79,23 +79,23 @@ export function MonthlyColumns({ data, height = 220, currency = 'INR' }: { data:
           <svg width={width} height={height} role="img" aria-label="Monthly quoted and invoiced value">
             {ticks.map((t) => (
               <g key={t}>
-                <line x1={padL} x2={width - 4} y1={y(t)} y2={y(t)} stroke="#ece7df" strokeWidth={1} />
-                <text x={padL - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#75706a">{formatMoneyShort(t, currency).replace('.00', '')}</text>
+                <line x1={padL} x2={width - 4} y1={y(t)} y2={y(t)} stroke="#eeeeee" strokeWidth={1} />
+                <text x={padL - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#666666">{formatMoneyShort(t, currency).replace('.00', '')}</text>
               </g>
             ))}
             {data.map((d, i) => {
               const cx = padL + band * i + band / 2;
               return (
                 <g key={d.month}>
-                  {hover === i ? <rect x={padL + band * i + 2} y={padT} width={band - 4} height={innerH} fill="#f4f0e8" rx={5} /> : null}
+                  {hover === i ? <rect x={padL + band * i + 2} y={padT} width={band - 4} height={innerH} fill="#f5f5f5" rx={5} /> : null}
                   {col(cx - bar - 1, d.quoted, SERIES.quoted)}
                   {col(cx + 1, d.invoiced, SERIES.invoiced)}
-                  <text x={cx} y={height - 8} textAnchor="middle" fontSize={11.5} fill={hover === i ? '#1e1c1a' : '#75706a'}>{monthLabel(d.month)}</text>
+                  <text x={cx} y={height - 8} textAnchor="middle" fontSize={11.5} fill={hover === i ? '#111111' : '#666666'}>{monthLabel(d.month)}</text>
                   <rect x={padL + band * i} y={0} width={band} height={height} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onTouchStart={() => setHover(i)} />
                 </g>
               );
             })}
-            <line x1={padL} x2={width - 4} y1={padT + innerH} y2={padT + innerH} stroke="#d9d2c5" strokeWidth={1} />
+            <line x1={padL} x2={width - 4} y1={padT + innerH} y2={padT + innerH} stroke="#d4d4d4" strokeWidth={1} />
           </svg>
           {hover !== null && data[hover] ? (
             <div className="pointer-events-none absolute top-1 z-10 min-w-[170px] rounded-md border border-line bg-white px-3 py-2 shadow-lift"
@@ -123,7 +123,7 @@ export function HBars({ rows, format = (v) => String(v), color = SERIES.quoted, 
             <span className="min-w-0 truncate text-ink">{r.label}</span>
             <span className="num shrink-0 text-ink-2">{format(r.value)}</span>
           </div>
-          <div className="h-2 w-full rounded-md bg-sand-100" title={`${format(r.value)}`}>
+          <div className="h-2 w-full rounded-md bg-neutral-100" title={`${format(r.value)}`}>
             <div className="h-2 rounded-md transition-all" style={{ width: `${Math.max(2, (r.value / max) * 100)}%`, background: color }} />
           </div>
           {r.sub ? <div className="mt-1 text-[11.5px] text-muted">{r.sub}</div> : null}
@@ -133,12 +133,12 @@ export function HBars({ rows, format = (v) => String(v), color = SERIES.quoted, 
   );
 }
 
-export function StatTile({ label, value, sub, icon, tone, to }: { label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode; tone?: 'gold' | 'danger'; to?: string }) {
+export function StatTile({ label, value, sub, icon, tone, to }: { label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode; tone?: 'accent' | 'danger'; to?: string }) {
   const body = (
     <div className={cn('card flex h-full flex-col gap-3 p-5 transition-shadow', to && 'hover:shadow-lift')}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[12.5px] text-muted">{label}</span>
-        {icon ? <span className={cn('flex size-8 items-center justify-center rounded-md', tone === 'danger' ? 'bg-red-50 text-red-700' : 'bg-gold-50 text-gold-dark')}>{icon}</span> : null}
+        {icon ? <span className={cn('flex size-8 items-center justify-center rounded-md', tone === 'danger' ? 'bg-red-50 text-red-700' : 'bg-accent-50 text-accent-dark')}>{icon}</span> : null}
       </div>
       <div className="num text-[26px] font-semibold leading-none tracking-tight text-ink">{value}</div>
       {sub ? <div className="text-[12px] text-muted">{sub}</div> : null}

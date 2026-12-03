@@ -37,7 +37,7 @@ function NavItems({ user, onNavigate }: { user: User; onNavigate?: () => void })
       return (
         <Link key={n.to} to={n.to} onClick={onNavigate}
           className="my-2 flex h-10 items-center gap-3 rounded-md bg-ink px-3.5 text-[13.5px] font-medium text-white shadow-soft transition-colors hover:bg-ink-2">
-          <Icon className="size-[18px] text-gold-light" strokeWidth={1.6} />
+          <Icon className="size-[18px] text-accent-light" strokeWidth={1.6} />
           {n.label}
         </Link>
       );
@@ -50,11 +50,11 @@ function NavItems({ user, onNavigate }: { user: User; onNavigate?: () => void })
         )}>
         {({ isActive }) => (
           <>
-            {isActive ? <span className="absolute inset-y-2 left-0 w-[2px] rounded-md bg-gold" /> : null}
-            <Icon className={cn('size-[18px]', isActive ? 'text-gold-dark' : 'text-muted group-hover:text-ink-2')} strokeWidth={1.6} />
+            {isActive ? <span className="absolute inset-y-2 left-0 w-[2px] rounded-md bg-accent" /> : null}
+            <Icon className={cn('size-[18px]', isActive ? 'text-accent-dark' : 'text-muted group-hover:text-ink-2')} strokeWidth={1.6} />
             <span className="flex-1">{n.label}</span>
-            {n.to === '/catalogue' && picked.length ? <span className="num rounded-md bg-gold px-1.5 text-[11px] font-medium text-white">{picked.length}</span> : null}
-            {n.to === '/enquiries' && enq?.new ? <span className="num rounded-md bg-gold px-1.5 text-[11px] font-medium text-white">{enq.new} new</span> : null}
+            {n.to === '/catalogue' && picked.length ? <span className="num rounded-md bg-accent px-1.5 text-[11px] font-medium text-white">{picked.length}</span> : null}
+            {n.to === '/enquiries' && enq?.new ? <span className="num rounded-md bg-accent px-1.5 text-[11px] font-medium text-white">{enq.new} new</span> : null}
           </>
         )}
       </NavLink>
@@ -81,8 +81,8 @@ function UserMenu({ user }: { user: User }) {
   return (
     <>
       <Menu trigger={(_open, toggle) => (
-        <button onClick={toggle} className="flex items-center gap-2.5 rounded-md py-1 pl-1 pr-2 transition-colors hover:bg-sand-100" aria-label="Account menu">
-          <span className="flex size-8 items-center justify-center rounded-md bg-gold-50 text-[12px] font-medium text-gold-dark ring-1 ring-gold-light">{initials}</span>
+        <button onClick={toggle} className="flex items-center gap-2.5 rounded-md py-1 pl-1 pr-2 transition-colors hover:bg-neutral-100" aria-label="Account menu">
+          <span className="flex size-8 items-center justify-center rounded-md bg-accent-50 text-[12px] font-medium text-accent-dark ring-1 ring-accent-light">{initials}</span>
           <span className="hidden text-left leading-tight md:block">
             <span className="block text-[13px] font-medium text-ink">{user.name}</span>
             <span className="block text-[11px] capitalize text-muted">{user.role === 'admin' ? 'Administrator' : 'Sales'}</span>
@@ -204,7 +204,7 @@ function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => void })
                 <div key={it.key}>
                   {header ? <div className="eyebrow px-3 pb-1 pt-3 text-faint">{header}</div> : null}
                   <button onMouseEnter={() => setActive(i)} onClick={() => go(it.go)}
-                    className={cn('flex w-full rounded-md px-3 py-2.5 text-left', i === active ? 'bg-sand-100' : 'hover:bg-sand-50')}>
+                    className={cn('flex w-full rounded-md px-3 py-2.5 text-left', i === active ? 'bg-neutral-100' : 'hover:bg-neutral-50')}>
                     {it.node}
                   </button>
                 </div>
@@ -255,17 +255,17 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen lg:pl-[256px]">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[256px] border-r border-line bg-sand-50 px-3 py-6 lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[256px] border-r border-line bg-white px-3 py-6 lg:block">{sidebar}</aside>
       {drawer ? (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="animate-fade absolute inset-0 bg-ink/40" onClick={() => setDrawer(false)} />
-          <aside className="animate-rise absolute inset-y-0 left-0 w-[280px] overflow-y-auto bg-sand-50 px-3 py-6 shadow-lift">{sidebar}</aside>
+          <aside className="animate-rise absolute inset-y-0 left-0 w-[280px] overflow-y-auto bg-white px-3 py-6 shadow-lift">{sidebar}</aside>
         </div>
       ) : null}
 
-      <header className="no-print sticky top-0 z-20 border-b border-line bg-ivory/85 backdrop-blur-md">
+      <header className="no-print sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <button className="-ml-1 rounded-md p-2 text-ink-2 hover:bg-sand-100 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu"><MenuIcon className="size-5" /></button>
+          <button className="-ml-1 rounded-md p-2 text-ink-2 hover:bg-neutral-100 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu"><MenuIcon className="size-5" /></button>
           <Link to="/staff" className="shrink-0 lg:hidden"><img src="/brand/logo-full-dark.png" alt="Artizia" className="h-7 w-auto max-w-none" /></Link>
           <button onClick={() => setSearch(true)} aria-label="Search"
             className="ml-auto flex h-10 items-center gap-2.5 rounded-md border border-line bg-white px-3 text-left text-[13.5px] text-faint transition-colors hover:border-line-strong sm:w-full sm:max-w-md sm:px-3.5 md:ml-0">
@@ -275,7 +275,7 @@ export function AppLayout() {
           </button>
           <div className="flex items-center gap-2 sm:ml-auto">
             <Link to="/documents/new" className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-md bg-ink px-3.5 text-[13px] font-medium text-white hover:bg-ink-2 sm:flex lg:hidden">
-              <FilePlus2 className="size-4 text-gold-light" /> New PI
+              <FilePlus2 className="size-4 text-accent-light" /> New PI
             </Link>
             <UserMenu user={user} />
           </div>

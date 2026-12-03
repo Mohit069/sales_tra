@@ -1,21 +1,22 @@
 import { Document, Image, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { QrPdf } from './QrPdf';
+import { C, PDF_FONT } from './theme';
 import type { PdfImageSrc } from './DocumentPdf';
 
 /** A4 sheets of cut-out labels (12 per page) to stick on samples and slabs: name, code and a live-view QR code. */
 export interface QrLabel { name: string; code: string | null; collection: string | null; url: string }
 
 const s = StyleSheet.create({
-  page: { padding: 24, fontFamily: 'Jost', color: '#33302C', flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start' },
+  page: { padding: 24, fontFamily: PDF_FONT, color: C.text, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start' },
   label: {
     width: '33.333%', height: 198, padding: 10, alignItems: 'center', justifyContent: 'center',
-    borderWidth: 0.6, borderStyle: 'dashed', borderColor: '#CFC8BC', margin: -0.3,
+    borderWidth: 0.6, borderStyle: 'dashed', borderColor: '#C8C8C8', margin: -0.3,
   },
   logo: { width: 78, height: 19.3, objectFit: 'contain', marginBottom: 6 },
-  brand: { fontSize: 7, letterSpacing: 2.4, color: '#8A6C3A', marginBottom: 6 },
-  name: { fontFamily: 'Cormorant', fontWeight: 600, fontSize: 15, color: '#1E1C1A', marginTop: 6, textAlign: 'center', lineHeight: 1.1 },
-  meta: { fontSize: 7.2, color: '#7A746C', marginTop: 2, textAlign: 'center' },
-  hint: { fontSize: 6.4, color: '#A39D94', marginTop: 3, letterSpacing: 0.3, textAlign: 'center' },
+  brand: { fontSize: 7, fontWeight: 600, letterSpacing: 2.4, color: C.ink, marginBottom: 6 },
+  name: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 11.5, color: C.ink, marginTop: 6, textAlign: 'center', lineHeight: 1.25 },
+  meta: { fontSize: 7.2, color: C.muted, marginTop: 2, textAlign: 'center' },
+  hint: { fontSize: 6.4, color: C.faint, marginTop: 3, letterSpacing: 0.3, textAlign: 'center' },
 });
 
 export function QrLabelsPdf({ labels, logo }: { labels: QrLabel[]; logo: PdfImageSrc | null }) {

@@ -175,7 +175,7 @@ function SettingsForm({ tab, data }: { tab: Exclude<Tab, 'users' | 'data'>; data
         <div className="mx-auto flex max-w-[1500px] items-center justify-end gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <span className="mr-auto text-[13px] text-muted">You have unsaved changes</span>
           <Button variant="ghost" onClick={() => setS(data.settings)}>Discard</Button>
-          <Button variant="primary" loading={busy} onClick={save} icon={<Save className="size-4 text-gold-light" />}>Save settings</Button>
+          <Button variant="primary" loading={busy} onClick={save} icon={<Save className="size-4 text-accent-light" />}>Save settings</Button>
         </div>
       </div>
     </div>
@@ -209,7 +209,7 @@ function BrandImage({ kind, label, hint, current, fallback }: { kind: 'logo' | '
   const src = current ? upl(current) : fallback;
   return (
     <Section title={label} description={hint}>
-      <div className="flex h-28 items-center justify-center rounded-md border border-dashed border-line-strong bg-sand-50 p-3">
+      <div className="flex h-28 items-center justify-center rounded-md border border-dashed border-line-strong bg-neutral-50 p-3">
         {src ? <img src={src} alt={label} className="max-h-full max-w-full object-contain" /> : <span className="text-[12.5px] text-faint">None</span>}
       </div>
       <div className="mt-3 flex gap-2">
@@ -226,16 +226,16 @@ function UsersTab() {
   const { data: me } = useMe();
   const [edit, setEdit] = useState<User | 'new' | null>(null);
   return (
-    <Section title="Team" description="Administrators manage products, settings and users. Sales users create clients, quotations and invoices." actions={<Button size="sm" variant="primary" onClick={() => setEdit('new')} icon={<UserPlus className="size-3.5 text-gold-light" />}>Add user</Button>} bodyClass="p-0">
+    <Section title="Team" description="Administrators manage products, settings and users. Sales users create clients, quotations and invoices." actions={<Button size="sm" variant="primary" onClick={() => setEdit('new')} icon={<UserPlus className="size-3.5 text-accent-light" />}>Add user</Button>} bodyClass="p-0">
       <ul className="divide-y divide-line">
         {users?.map((u) => (
           <li key={u.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
-            <span className="flex size-9 items-center justify-center rounded-md bg-sand-100 text-[12px] font-medium text-gold-dark">{u.name.slice(0, 2).toUpperCase()}</span>
+            <span className="flex size-9 items-center justify-center rounded-md bg-neutral-100 text-[12px] font-medium text-accent-dark">{u.name.slice(0, 2).toUpperCase()}</span>
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-medium">{u.name} {u.id === me?.id ? <span className="text-[12px] font-normal text-muted">(you)</span> : null}</div>
               <div className="text-[12px] text-muted">{u.email}{u.lastLoginAt ? ` · last sign-in ${formatDateTime(u.lastLoginAt)}` : ' · never signed in'}</div>
             </div>
-            <Badge tone={u.role === 'admin' ? 'gold' : 'neutral'}>{u.role === 'admin' ? 'Administrator' : 'Sales'}</Badge>
+            <Badge tone={u.role === 'admin' ? 'accent' : 'neutral'}>{u.role === 'admin' ? 'Administrator' : 'Sales'}</Badge>
             {!u.active ? <Badge tone="muted">Inactive</Badge> : null}
             <Button size="sm" onClick={() => setEdit(u)}>Edit</Button>
           </li>
@@ -285,7 +285,7 @@ function DataTab() {
     <div className="grid gap-5 xl:grid-cols-2">
       <Section title="Backups" description="A copy of the database is also saved automatically every day on the server.">
         <div className="flex flex-wrap gap-2">
-          <a href="/api/backup/full"><Button variant="primary" icon={<Database className="size-4 text-gold-light" />}>Full backup (.zip)</Button></a>
+          <a href="/api/backup/full"><Button variant="primary" icon={<Database className="size-4 text-accent-light" />}>Full backup (.zip)</Button></a>
           <a href="/api/backup/database"><Button icon={<Download className="size-4" />}>Database only</Button></a>
         </div>
         <p className="mt-3 text-[12.5px] text-muted">The full backup contains the database and every product image and logo — keep it somewhere safe (e.g. Google Drive). To restore, place its contents into the server’s data folder.</p>
@@ -293,7 +293,7 @@ function DataTab() {
           <div className="mb-2 text-[12px] font-medium text-ink-2">Automatic daily backups</div>
           {!autos?.length ? <p className="text-[12.5px] text-muted">None yet — the first is created shortly after start-up.</p> : (
             <ul className="divide-y divide-line rounded-md border border-line">
-              {autos.map((b) => <li key={b.name} className="flex items-center justify-between px-3 py-2 text-[13px]"><span>{b.name}</span><a className="text-gold-dark hover:text-ink" href={`/api/backup/auto/${b.name}`}>{(b.size / 1024 / 1024).toFixed(1)} MB · download</a></li>)}
+              {autos.map((b) => <li key={b.name} className="flex items-center justify-between px-3 py-2 text-[13px]"><span>{b.name}</span><a className="text-accent-dark hover:text-ink" href={`/api/backup/auto/${b.name}`}>{(b.size / 1024 / 1024).toFixed(1)} MB · download</a></li>)}
             </ul>
           )}
         </div>

@@ -83,7 +83,7 @@ export function ClientFormModal({ open, onClose, client, onSaved, initialName }:
                 {INDIAN_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
               </Select>
             </Field>
-            <Field label="State code"><Input value={f.stateCode} readOnly className="bg-sand-50" /></Field>
+            <Field label="State code"><Input value={f.stateCode} readOnly className="bg-neutral-50" /></Field>
           </>
         ) : (
           <Field label="State / region" className="sm:col-span-2"><Input value={f.state} onChange={(e) => set({ state: e.target.value, stateCode: '' })} /></Field>
@@ -124,11 +124,11 @@ export function ClientPicker({ onPick, autoFocus }: { onPick: (c: Client) => voi
         <div className="animate-rise absolute inset-x-0 top-full z-30 mt-1.5 max-h-80 overflow-y-auto rounded-md border border-line bg-white py-1 shadow-lift scroll-thin">
           {!data?.length ? (
             <div className="px-4 py-5 text-center text-[13px] text-muted">
-              {isFetching ? 'Searching…' : dq ? <>No client called “{dq}”. <button className="text-gold-dark underline" onClick={() => setCreating(true)}>Create it</button></> : 'No clients yet'}
+              {isFetching ? 'Searching…' : dq ? <>No client called “{dq}”. <button className="text-accent-dark underline" onClick={() => setCreating(true)}>Create it</button></> : 'No clients yet'}
             </div>
           ) : data.map((c) => (
-            <button key={c.id} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-sand-50" onClick={() => { onPick(c); setOpen(false); setQ(''); }}>
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-sand-100 text-[12px] font-medium text-gold-dark">{c.name.slice(0, 2).toUpperCase()}</span>
+            <button key={c.id} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-neutral-50" onClick={() => { onPick(c); setOpen(false); setQ(''); }}>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-[12px] font-medium text-accent-dark">{c.name.slice(0, 2).toUpperCase()}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-medium">{c.name}</span>
                 <span className="block truncate text-[12px] text-muted">{[c.contactPerson, c.phone, c.state].filter(Boolean).join(' · ')}</span>
@@ -146,10 +146,10 @@ export function ClientPicker({ onPick, autoFocus }: { onPick: (c: Client) => voi
 export function ClientCard({ client, onEdit, onChange, compact }: { client: Partial<Client> & { name: string }; onEdit?: () => void; onChange?: () => void; compact?: boolean }) {
   return (
     <div className={cn('flex flex-col gap-4 sm:flex-row sm:items-start', compact && 'gap-3')}>
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-md bg-gold-50 text-gold-dark ring-1 ring-gold-light"><Building2 className="size-5" strokeWidth={1.6} /></div>
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-md bg-accent-50 text-accent-dark ring-1 ring-accent-light"><Building2 className="size-5" strokeWidth={1.6} /></div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="display text-[24px] leading-tight">{client.name}</div>
+          <div className="display text-[18px] leading-tight">{client.name}</div>
           {client.clientType ? <Badge>{client.clientType}</Badge> : null}
         </div>
         <div className="mt-2 grid gap-x-6 gap-y-1 text-[13px] text-ink-2 sm:grid-cols-2">

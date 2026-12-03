@@ -131,13 +131,13 @@ export function ConvertModal({ doc, open, onClose }: { doc: DocumentFull; open: 
   const items = ['Client & addresses', `${doc.items.length} product line${doc.items.length === 1 ? '' : 's'} with images & colour codes`, 'Quantities, rates & discounts', 'GST treatment & tax rates', 'Charges & advance received', 'Notes, payment & delivery terms'];
   return (
     <Modal open={open} onClose={onClose} title="Convert to Final Invoice" size="sm"
-      footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="gold" loading={busy} onClick={go} icon={<ArrowRight className="size-4" />}>{needsApproval ? 'Approve & convert' : 'Convert'}</Button></>}>
+      footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="accent" loading={busy} onClick={go} icon={<ArrowRight className="size-4" />}>{needsApproval ? 'Approve & convert' : 'Convert'}</Button></>}>
       <p className="text-[14px] text-ink-2">A new Final Invoice draft is created from <b>{doc.number}</b>. Everything is carried over:</p>
       <ul className="mt-3 space-y-1.5">
-        {items.map((t) => <li key={t} className="flex items-center gap-2 text-[13.5px]"><Check className="size-4 text-gold-dark" />{t}</li>)}
+        {items.map((t) => <li key={t} className="flex items-center gap-2 text-[13.5px]"><Check className="size-4 text-accent-dark" />{t}</li>)}
       </ul>
       <p className="mt-4 text-[13px] text-muted">The Proforma Invoice stays unchanged and is marked <b>Converted</b>. You can adjust the invoice before issuing it.</p>
-      {needsApproval ? <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-[13px] text-amber-900">This PI is currently <b>{doc.displayStatus}</b> — it will be marked as Approved first.</p> : null}
+      {needsApproval ? <p className="mt-3 rounded-md bg-orange-50 px-3 py-2 text-[13px] text-orange-700">This PI is currently <b>{doc.displayStatus}</b> — it will be marked as Approved first.</p> : null}
     </Modal>
   );
 }
@@ -151,7 +151,7 @@ export function IssueInvoiceModal({ open, docId, defaultDate, onClose, onIssued 
   useEffect(() => { if (open) setDate(todayISO()); }, [open]);
   return (
     <Modal open={open} onClose={onClose} title="Issue Final Invoice" size="sm"
-      footer={<><Button variant="ghost" onClick={onClose}>Not yet</Button><Button variant="gold" loading={busy} icon={<FileCheck2 className="size-4" />} onClick={async () => {
+      footer={<><Button variant="ghost" onClick={onClose}>Not yet</Button><Button variant="accent" loading={busy} icon={<FileCheck2 className="size-4" />} onClick={async () => {
         setBusy(true);
         try {
           const d = await api.post<DocumentFull>(`/api/documents/${docId}/issue`, { issueDate: date });

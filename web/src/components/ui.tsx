@@ -12,16 +12,19 @@ export const cn = clsx;
 
 /* ---------------------------------------------------------------- Button */
 
-type Variant = 'primary' | 'gold' | 'secondary' | 'ghost' | 'danger' | 'link';
+type Variant = 'primary' | 'accent' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'link';
 type Size = 'xs' | 'sm' | 'md' | 'lg';
 
+// every button is black; "outline" (black border) marks a chosen state, e.g. "Selected"
+const solid = 'bg-ink text-white hover:bg-[#2b2b2b] active:bg-black';
 const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-white hover:bg-ink-2 shadow-soft',
-  gold: 'bg-gold text-white hover:bg-gold-dark shadow-soft',
-  secondary: 'bg-white text-ink border border-line-strong hover:border-[#c9c0b0] hover:bg-sand-50',
-  ghost: 'text-ink-2 hover:bg-sand-100',
-  danger: 'bg-white text-red-700 border border-red-200 hover:bg-red-50',
-  link: 'text-gold-dark hover:text-ink underline-offset-4 hover:underline px-0',
+  primary: solid,
+  accent: solid,
+  secondary: solid,
+  outline: 'bg-white text-ink border border-ink hover:bg-neutral-50',
+  ghost: 'text-ink hover:bg-neutral-100',
+  danger: solid,
+  link: 'text-ink underline underline-offset-4 hover:text-ink-2 px-0',
 };
 const sizes: Record<Size, string> = {
   xs: 'h-7 px-2.5 text-[12px] gap-1.5 rounded-md',
@@ -46,7 +49,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium tracking-[0.01em] transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex shrink-0 items-center justify-center whitespace-nowrap font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40',
         variants[variant], variant !== 'link' && sizes[size], variant === 'link' && 'gap-1.5 text-[13px]', className,
       )}
       {...rest}
@@ -59,7 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 export function IconButton({ label, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
   return (
-    <button type="button" aria-label={label} title={label} className={cn('inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-sand-100 hover:text-ink disabled:opacity-40', className)} {...rest}>
+    <button type="button" aria-label={label} title={label} className={cn('inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-neutral-100 hover:text-ink disabled:opacity-40', className)} {...rest}>
       {children}
     </button>
   );
@@ -71,8 +74,8 @@ export function Field({ label, hint, error, children, className, required, htmlF
   return (
     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       {label ? (
-        <label htmlFor={htmlFor} className="text-[12px] font-medium tracking-[0.02em] text-ink-2">
-          {label}{required ? <span className="text-gold-dark"> *</span> : null}
+        <label htmlFor={htmlFor} className="text-[12.5px] font-semibold text-ink-2">
+          {label}{required ? <span className="text-ink"> *</span> : null}
         </label>
       ) : null}
       {children}
@@ -136,7 +139,7 @@ export function Toggle({ checked, onChange, label, hint, disabled }: { checked: 
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cn('relative mt-0.5 inline-flex h-5 w-9 shrink-0 rounded-md transition-colors', checked ? 'bg-gold' : 'bg-sand-300')}
+        className={cn('relative mt-0.5 inline-flex h-5 w-9 shrink-0 rounded-md transition-colors', checked ? 'bg-ink' : 'bg-neutral-300')}
       >
         <span className={cn('absolute top-0.5 size-4 rounded-md bg-white shadow transition-transform', checked ? 'translate-x-4.5' : 'translate-x-0.5')} />
       </button>
@@ -151,22 +154,22 @@ export function Toggle({ checked, onChange, label, hint, disabled }: { checked: 
 /* ---------------------------------------------------------------- Badges */
 
 const tones = {
-  neutral: 'bg-sand-100 text-ink-2 ring-sand-300',
+  neutral: 'bg-neutral-100 text-ink-2 ring-neutral-300',
   info: 'bg-sky-50 text-sky-800 ring-sky-200',
   violet: 'bg-violet-50 text-violet-800 ring-violet-200',
   success: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
   danger: 'bg-red-50 text-red-800 ring-red-200',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200',
-  gold: 'bg-gold-50 text-gold-dark ring-gold-light',
+  warning: 'bg-orange-50 text-orange-700 ring-orange-200',
+  accent: 'bg-ink text-white ring-ink',
   muted: 'bg-white text-faint ring-line',
 };
 const dots = {
-  neutral: 'bg-faint', info: 'bg-sky-500', violet: 'bg-violet-500', success: 'bg-emerald-500', danger: 'bg-red-500', warning: 'bg-amber-500', gold: 'bg-gold', muted: 'bg-sand-300',
+  neutral: 'bg-faint', info: 'bg-sky-500', violet: 'bg-violet-500', success: 'bg-emerald-500', danger: 'bg-red-500', warning: 'bg-orange-500', accent: 'bg-white', muted: 'bg-neutral-300',
 };
 
 export function Badge({ tone = 'neutral', children, className, dot }: { tone?: keyof typeof tones; children: ReactNode; className?: string; dot?: boolean }) {
   return (
-    <span className={cn('inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[11.5px] font-medium ring-1 ring-inset', tones[tone], className)}>
+    <span className={cn('inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[11.5px] font-semibold ring-1 ring-inset', tones[tone], className)}>
       {dot ? <span className={cn('size-1.5 rounded-md', dots[tone])} /> : null}
       {children}
     </span>
@@ -188,7 +191,7 @@ export function PageHeader({ eyebrow, title, subtitle, actions, className }: { e
     <div className={cn('mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-end md:justify-between', className)}>
       <div className="min-w-0">
         {eyebrow ? <div className="eyebrow mb-2">{eyebrow}</div> : null}
-        <h1 className="display text-[34px] text-ink sm:text-[40px]">{title}</h1>
+        <h1 className="display text-[26px] text-ink sm:text-[30px]">{title}</h1>
         {subtitle ? <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -202,7 +205,7 @@ export function Section({ title, description, actions, children, className, body
       {title || actions ? (
         <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
           <div className="min-w-0">
-            {title ? <h2 className="text-[15px] font-medium text-ink">{title}</h2> : null}
+            {title ? <h2 className="text-[15px] font-semibold text-ink">{title}</h2> : null}
             {description ? <p className="mt-0.5 text-[12.5px] text-muted">{description}</p> : null}
           </div>
           {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
@@ -214,7 +217,7 @@ export function Section({ title, description, actions, children, className, body
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <Loader2 className={cn('size-5 animate-spin text-gold', className)} />;
+  return <Loader2 className={cn('size-5 animate-spin text-accent', className)} />;
 }
 
 export function PageLoader({ label = 'Loading…' }: { label?: string }) {
@@ -229,8 +232,8 @@ export function PageLoader({ label = 'Loading…' }: { label?: string }) {
 export function EmptyState({ icon, title, children, action, className }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
-      {icon ? <div className="mb-4 flex size-12 items-center justify-center rounded-md bg-sand-100 text-gold-dark">{icon}</div> : null}
-      <h3 className="display text-[22px] text-ink">{title}</h3>
+      {icon ? <div className="mb-4 flex size-12 items-center justify-center rounded-md bg-neutral-100 text-ink">{icon}</div> : null}
+      <h3 className="display text-[18px] text-ink">{title}</h3>
       {children ? <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">{children}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
@@ -247,7 +250,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
 
 export function Segmented<T extends string>({ value, onChange, options, size = 'md', className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; count?: number }[]; size?: 'sm' | 'md'; className?: string }) {
   return (
-    <div className={cn('inline-flex max-w-full overflow-x-auto rounded-md bg-sand-100 p-1 scroll-thin', className)} role="tablist">
+    <div className={cn('inline-flex max-w-full overflow-x-auto rounded-md bg-neutral-100 p-1 scroll-thin', className)} role="tablist">
       {options.map((o) => (
         <button
           key={o.value}
@@ -258,7 +261,7 @@ export function Segmented<T extends string>({ value, onChange, options, size = '
           className={cn(
             'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-all',
             size === 'sm' ? 'h-7 px-2.5 text-[12px]' : 'h-8 px-3.5 text-[13px]',
-            value === o.value ? 'bg-white text-ink shadow-soft' : 'text-muted hover:text-ink',
+            value === o.value ? 'bg-ink text-white' : 'text-muted hover:text-ink',
           )}
         >
           {o.label}
@@ -311,14 +314,14 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             {title ? (
               <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
                 <div className="min-w-0">
-                  <h2 className="display text-[24px] text-ink">{title}</h2>
+                  <h2 className="display text-[19px] text-ink">{title}</h2>
                   {description ? <p className="mt-1 text-[13px] text-muted">{description}</p> : null}
                 </div>
                 <IconButton label="Close" onClick={onClose} className="-mr-2"><X className="size-5" /></IconButton>
               </div>
             ) : null}
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
-            {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-sand-50 px-6 py-3.5">{footer}</div> : null}
+            {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-6 py-3.5">{footer}</div> : null}
           </>
         )}
       </div>
@@ -329,11 +332,11 @@ export function Modal({ open, onClose, title, description, children, footer, siz
 
 /* ---------------------------------------------------------------- Confirm dialog (promise-based) */
 
-interface ConfirmState { open: boolean; title: string; message?: ReactNode; confirmLabel?: string; tone?: 'danger' | 'gold' | 'primary'; resolve?: (v: boolean) => void }
+interface ConfirmState { open: boolean; title: string; message?: ReactNode; confirmLabel?: string; tone?: 'danger' | 'accent' | 'primary'; resolve?: (v: boolean) => void }
 const confirmStore = createStore<ConfirmState>('artizia.confirm.v1', { open: false, title: '' });
 confirmStore.set({ open: false, title: '' });
 
-export function confirm(opts: { title: string; message?: ReactNode; confirmLabel?: string; tone?: 'danger' | 'gold' | 'primary' }): Promise<boolean> {
+export function confirm(opts: { title: string; message?: ReactNode; confirmLabel?: string; tone?: 'danger' | 'accent' | 'primary' }): Promise<boolean> {
   return new Promise((resolve) => confirmStore.set({ ...opts, open: true, resolve }));
 }
 
@@ -344,7 +347,7 @@ export function ConfirmHost() {
     <Modal open={s.open} onClose={() => close(false)} title={s.title} size="sm"
       footer={<>
         <Button variant="ghost" onClick={() => close(false)}>Cancel</Button>
-        <Button variant={s.tone === 'danger' ? 'danger' : s.tone === 'gold' ? 'gold' : 'primary'} onClick={() => close(true)} autoFocus>{s.confirmLabel || 'Confirm'}</Button>
+        <Button variant={s.tone === 'danger' ? 'danger' : s.tone === 'accent' ? 'accent' : 'primary'} onClick={() => close(true)} autoFocus>{s.confirmLabel || 'Confirm'}</Button>
       </>}>
       <div className="text-[14px] leading-relaxed text-ink-2">{s.message}</div>
     </Modal>
@@ -372,7 +375,7 @@ export function Menu({ trigger, children, align = 'right', width = 'w-60' }: { t
 export function MenuItem({ icon, children, onClick, danger, disabled, hint }: { icon?: ReactNode; children: ReactNode; onClick?: () => void; danger?: boolean; disabled?: boolean; hint?: ReactNode }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick}
-      className={cn('flex w-full items-start gap-2.5 px-3.5 py-2 text-left text-[13.5px] transition-colors hover:bg-sand-100 disabled:opacity-40', danger ? 'text-red-700' : 'text-ink')}>
+      className={cn('flex w-full items-start gap-2.5 px-3.5 py-2 text-left text-[13.5px] transition-colors hover:bg-neutral-100 disabled:opacity-40', danger ? 'text-red-700' : 'text-ink')}>
       {icon ? <span className="mt-0.5 shrink-0 text-muted [&_svg]:size-4">{icon}</span> : null}
       <span className="min-w-0">
         <span className="block">{children}</span>

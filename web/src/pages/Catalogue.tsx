@@ -69,7 +69,7 @@ export function CataloguePage() {
               <div className="hidden truncate text-[12.5px] text-muted sm:block">{pickedProducts.map((p) => p.name).join(', ')}</div>
             </div>
             <Button variant="ghost" size="sm" onClick={clearSelection} icon={<X className="size-4" />}><span className="hidden sm:inline">Clear</span></Button>
-            <Button variant="primary" onClick={() => nav('/documents/new?from=selection')} icon={<ArrowRight className="size-4 text-gold-light" />}>
+            <Button variant="primary" onClick={() => nav('/documents/new?from=selection')} icon={<ArrowRight className="size-4 text-accent-light" />}>
               Create Proforma
             </Button>
           </div>

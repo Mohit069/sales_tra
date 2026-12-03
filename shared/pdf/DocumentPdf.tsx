@@ -6,37 +6,25 @@ import {
 } from '../render';
 import { formatNumber } from '../format';
 import { QrPdf } from './QrPdf';
+import { C, PDF_FONT } from './theme';
 
 /** An image for the PDF: file bytes (server) or a URL / data: URI (browser). */
 export type PdfImageSrc = string | { data: Uint8Array; format: 'png' | 'jpg' };
 export type ImageMap = Map<string, PdfImageSrc>;
 
-const C = {
-  ink: '#1E1C1A',
-  text: '#33302C',
-  muted: '#7A746C',
-  faint: '#A39D94',
-  rule: '#E6E0D6',
-  ruleSoft: '#EFEAE2',
-  gold: '#A8894F',
-  goldDark: '#8A6C3A',
-  beige: '#F7F3EC',
-  head: '#F2EDE4',
-};
-
 const s = StyleSheet.create({
   // NB: no lineHeight here — an inherited lineHeight breaks fixed/absolute text in react-pdf
-  page: { paddingTop: 36, paddingBottom: 58, paddingHorizontal: 36, fontFamily: 'Jost', fontSize: 8.5, color: C.text },
+  page: { paddingTop: 36, paddingBottom: 58, paddingHorizontal: 36, fontFamily: PDF_FONT, fontSize: 8.5, color: C.text },
   // header
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   logo: { width: 148, height: 36.7, objectFit: 'contain', objectPosition: 'left' },
   titleBox: { alignItems: 'flex-end' },
-  title: { fontFamily: 'Cormorant', fontWeight: 600, fontSize: 21, letterSpacing: 2.2, color: C.ink, textTransform: 'uppercase', lineHeight: 1.1 },
+  title: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 16, letterSpacing: 1.4, color: C.ink, textTransform: 'uppercase', lineHeight: 1.2 },
   headMetaRow: { flexDirection: 'row', marginTop: 6 },
   headMetaCell: { marginLeft: 16, alignItems: 'flex-end' },
-  label: { fontSize: 6.3, fontWeight: 500, letterSpacing: 1.3, color: C.goldDark, textTransform: 'uppercase', marginBottom: 2 },
+  label: { fontSize: 6.3, fontWeight: 500, letterSpacing: 0.8, color: C.label, textTransform: 'uppercase', marginBottom: 2 },
   headMetaValue: { fontSize: 9, fontWeight: 500, color: C.ink },
-  goldRule: { height: 0.8, backgroundColor: C.gold, marginTop: 14, marginBottom: 14, opacity: 0.85 },
+  accentRule: { height: 0.8, backgroundColor: C.accent, marginTop: 14, marginBottom: 14, opacity: 0.85 },
   // parties
   parties: { flexDirection: 'row', marginBottom: 12 },
   party: { flex: 1, paddingRight: 14 },
@@ -44,7 +32,7 @@ const s = StyleSheet.create({
   partyLine: { fontSize: 7.8, color: C.muted, lineHeight: 1.4 },
   partyStrong: { fontSize: 7.8, color: C.text, marginTop: 2 },
   // meta strip
-  metaStrip: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: C.beige, borderRadius: 3.75, paddingVertical: 7, paddingHorizontal: 10, marginBottom: 14 },
+  metaStrip: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: C.panel, borderRadius: 3.75, paddingVertical: 7, paddingHorizontal: 10, marginBottom: 14 },
   metaCell: { marginRight: 22, marginVertical: 2 },
   metaValue: { fontSize: 8.2, color: C.ink },
   // table
@@ -57,8 +45,8 @@ const s = StyleSheet.create({
   prodName: { fontSize: 8.6, fontWeight: 500, color: C.ink, lineHeight: 1.3 },
   prodNote: { fontSize: 6.8, color: C.muted, marginTop: 2.5, lineHeight: 1.35 },
   swatch: { width: 34, height: 34, borderRadius: 3.75, objectFit: 'cover' },
-  swatchEmpty: { width: 34, height: 34, borderRadius: 3.75, backgroundColor: C.beige },
-  customTag: { fontSize: 5.6, fontWeight: 500, letterSpacing: 0.8, color: C.goldDark, marginTop: 2 },
+  swatchEmpty: { width: 34, height: 34, borderRadius: 3.75, backgroundColor: C.panel },
+  customTag: { fontSize: 5.6, fontWeight: 500, letterSpacing: 0.8, color: C.label, marginTop: 2 },
   // bottom
   bottom: { flexDirection: 'row', marginTop: 12 },
   leftCol: { flex: 1, paddingRight: 20 },
@@ -74,17 +62,17 @@ const s = StyleSheet.create({
   totValue: { fontSize: 8.2, color: C.ink },
   totMuted: { color: C.muted },
   totSub: { borderTopWidth: 0.6, borderTopColor: C.rule, marginTop: 3, paddingTop: 5 },
-  grandRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: C.gold, borderBottomWidth: 1, borderBottomColor: C.gold, marginTop: 6, paddingVertical: 6 },
-  grandLabel: { fontFamily: 'Cormorant', fontWeight: 600, fontSize: 13, color: C.ink, letterSpacing: 0.6 },
-  grandValue: { fontFamily: 'Jost', fontWeight: 600, fontSize: 11.5, color: C.ink },
-  balanceRow: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: C.beige, paddingVertical: 4, paddingHorizontal: 5, marginTop: 4, borderRadius: 3.75 },
+  grandRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: C.accent, borderBottomWidth: 1, borderBottomColor: C.accent, marginTop: 6, paddingVertical: 6 },
+  grandLabel: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 10.5, color: C.ink, letterSpacing: 0.2 },
+  grandValue: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 11.5, color: C.ink },
+  balanceRow: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: C.panel, paddingVertical: 4, paddingHorizontal: 5, marginTop: 4, borderRadius: 3.75 },
   // tax summary
   taxTable: { marginTop: 10, borderTopWidth: 0.6, borderTopColor: C.rule },
   taxRow: { flexDirection: 'row', paddingVertical: 3, borderBottomWidth: 0.6, borderBottomColor: C.ruleSoft },
   taxCell: { flex: 1, fontSize: 7.2, textAlign: 'right' },
   // terms & signatures
   section: { marginTop: 14 },
-  sectionTitle: { fontSize: 6.3, fontWeight: 500, letterSpacing: 1.3, color: C.goldDark, textTransform: 'uppercase', marginBottom: 4 },
+  sectionTitle: { fontSize: 6.3, fontWeight: 500, letterSpacing: 0.8, color: C.label, textTransform: 'uppercase', marginBottom: 4 },
   terms: { fontSize: 7.3, color: C.muted, lineHeight: 1.5 },
   signRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
   signBox: { width: 200 },
@@ -96,14 +84,14 @@ const s = StyleSheet.create({
   footText: { fontSize: 6.6, color: C.faint, letterSpacing: 0.4 },
   running: { position: 'absolute', top: 14, left: 36, right: 36, flexDirection: 'row', justifyContent: 'space-between' },
   // showcase
-  scTitle: { fontFamily: 'Cormorant', fontWeight: 600, fontSize: 22, color: C.ink, letterSpacing: 1, lineHeight: 1.2, marginBottom: 4 },
+  scTitle: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 16, color: C.ink, lineHeight: 1.25, marginBottom: 4 },
   scSub: { fontSize: 8, color: C.muted, marginBottom: 14 },
   scGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   scCard: { width: 255, marginBottom: 18 },
   scSlab: { width: 255, height: 128, objectFit: 'cover', borderRadius: 3.75 },
   scInfo: { flexDirection: 'row', marginTop: 7 },
   scClose: { width: 44, height: 44, objectFit: 'cover', borderRadius: 3.75, marginRight: 9 },
-  scName: { fontFamily: 'Cormorant', fontWeight: 600, fontSize: 14, color: C.ink, lineHeight: 1.1 },
+  scName: { fontFamily: PDF_FONT, fontWeight: 600, fontSize: 10.5, color: C.ink, lineHeight: 1.25 },
   scMeta: { fontSize: 7, color: C.muted, marginTop: 2 },
   scDesc: { fontSize: 6.9, color: C.muted, marginTop: 3, lineHeight: 1.4 },
 });
@@ -135,7 +123,7 @@ function Chrome({ m, title, number }: { m: RenderModel; title: string; number: s
       {/* running header on continuation pages */}
       <View style={s.running} fixed render={({ pageNumber }) => (pageNumber > 1 ? (
         <>
-          <Text style={[s.footText, { color: C.goldDark, letterSpacing: 2 }]}>{(m.company.displayName || 'ARTIZIA').toUpperCase()}</Text>
+          <Text style={[s.footText, { color: C.label, letterSpacing: 2 }]}>{(m.company.displayName || 'ARTIZIA').toUpperCase()}</Text>
           <Text style={s.footText}>{title} · {number}</Text>
         </>
       ) : null)} />
@@ -178,7 +166,7 @@ export function DocumentPdf({ m, images, logo, signature }: { m: RenderModel; im
             </View>
           </View>
         </View>
-        <View style={s.goldRule} />
+        <View style={s.accentRule} />
 
         {/* parties */}
         <View style={s.parties}>
@@ -387,7 +375,7 @@ export function DocumentPdf({ m, images, logo, signature }: { m: RenderModel; im
           <View style={s.scGrid}>
             {showcase.map((p) => (
               <View key={p.productId} style={s.scCard} wrap={false}>
-                <Img map={images} path={p.slab} style={s.scSlab} empty={[s.scSlab, { backgroundColor: C.beige }]} />
+                <Img map={images} path={p.slab} style={s.scSlab} empty={[s.scSlab, { backgroundColor: C.panel }]} />
                 <View style={s.scInfo}>
                   <Img map={images} path={p.closeup} style={s.scClose} />
                   <View style={{ flex: 1 }}>

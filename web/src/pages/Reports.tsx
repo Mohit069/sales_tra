@@ -78,13 +78,13 @@ function Table({ rows, cols }: { rows: Row[]; cols: { key: string; label: string
     <div className="card overflow-x-auto">
       <table className="w-full min-w-[640px] text-[13.5px]">
         <thead>
-          <tr className="border-b border-line bg-sand-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
+          <tr className="border-b border-line bg-neutral-50 text-left text-[11px] uppercase tracking-[0.12em] text-muted">
             {cols.map((c) => <th key={c.key} className={`px-4 py-3 font-medium ${c.right ? 'text-right' : ''}`}>{c.label}</th>)}
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           {rows.map((r, i) => (
-            <tr key={i} className="hover:bg-sand-50">
+            <tr key={i} className="hover:bg-neutral-50">
               {cols.map((c) => <td key={c.key} className={`px-4 py-2.5 ${c.right ? 'num text-right' : ''}`}>{c.render ? c.render(r) : r[c.key] ?? '—'}</td>)}
             </tr>
           ))}
